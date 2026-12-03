@@ -60,7 +60,7 @@ Podrobnosti, včetně aktualizace seznamu poslanců z otevřených dat PSP ČR, 
 ## Co se oproti originálu změnilo
 
 - Nové téma: česká politika 2025–2026, nový příběh, texty a grafika.
-- Týmy: Liberálové → Opozice, Fašisté → Koalice, Hitler → Turek.
+- Týmy: Opozice a Koalice, tajným vůdcem Koalice je Turek.
 - Funkce: President → Prezident, Chancellor → Ministr ŽP. Hlasování Ja/Nein → ANO/NE.
 - Pravomoci:
   - Investigate → Bezpečnostní prověrka NBÚ
