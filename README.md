@@ -21,6 +21,8 @@ game/                     herní stránky: čisté HTML, žádný build
 promo/                    propagační web (Vite + Tailwind CSS v4, pnpm)
 docs/
   PROMPTY-KARIKATURY.md   prompty a referenční fotky pro generování karikatur
+scripts/portrety.ps1      zmenší originály portrétů na JPG pro karty
+portrety-originaly/       plné PNG originály portrétů (ignorováno gitem)
 ```
 
 ### Dva tóny
@@ -40,8 +42,10 @@ parametrem `?ton=satira` / `?ton=hospodska` a prohlížeč si ho zapamatuje. Nov
 4. Pro oboustranný tisk zvolte v Print & Play rub a hranu otáčení. Rubové strany se zrcadlí tak,
    aby každý rub padl za svou kartu.
 
-Portréty na kartách rolí se načítají z `game/img/portrety/<id>.png`. Když obrázek chybí, karta
-zobrazí prázdný rámeček se jménem. Seznam souborů je v `game/img/portrety/README.txt` a prompty
+Portréty na kartách rolí se načítají z `game/img/portrety/<id>.jpg` (720×576 px). Plné originály
+patří do `portrety-originaly/` (není v gitu) a karty z nich vyrobí `scripts/portrety.ps1`
+(vyžaduje ImageMagick). Když obrázek chybí, karta zobrazí prázdný rámeček se jménem.
+Seznam souborů je v `game/img/portrety/README.txt` a prompty
 pro jejich vygenerování v `docs/PROMPTY-KARIKATURY.md`.
 
 ## Promo web

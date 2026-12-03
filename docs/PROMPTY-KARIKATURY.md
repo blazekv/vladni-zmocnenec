@@ -2,7 +2,7 @@
 
 Image-generation prompts for the 21 portraits on the secret-role cards. Attach a reference photo of the person to every prompt. Each prompt describes **only the situation, props and style**. Appearance (face, hair, beard, build) is left to the photo.
 
-**Output:** save each result as `game/img/portrety/<file>.png`. The card shows the image in a 46×38 mm slot (6:5 aspect ratio, `object-fit: cover`), so keep the face in the upper-middle part of the image.
+**Output:** save each result as `portrety-originaly/<file>.png`, then run `scripts/portrety.ps1` to make the card JPGs in `game/img/portrety/`. The card shows the image in a 46×38 mm slot (6:5 aspect ratio, `object-fit: cover`), so keep the face in the upper-middle part of the image.
 
 **Team colors (match the card background):**
 

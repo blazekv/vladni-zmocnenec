@@ -15,7 +15,7 @@ pnpm preview
 - `index.html` – celý obsah stránky (čisté HTML s Tailwind třídami)
 - `src/style.css` – Tailwind a barevné tokeny hry (Opozice modrá, Koalice oranžová)
 - `src/main.js` – mobilní menu a odhalení tajné role
-- `public/img/turek.png` – kopie portrétu z `../game/img/portrety/`
+- `public/img/turek.jpg` – kopie portrétu z `../game/img/portrety/` (generuje `scripts/portrety.ps1`)
 
 Herní stránky (pravidla, Print & Play) jsou ve složce `../game/`. Vite je v dev režimu
 servíruje pod `/hra/` a při buildu je kopíruje do `dist/hra/`, takže `dist/` je samostatně nasaditelný.

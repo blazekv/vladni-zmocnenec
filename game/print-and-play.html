@@ -191,7 +191,8 @@
     background-size: 1.6mm 1.6mm; opacity: .12;
   }
   .back .frame { position: absolute; border-radius: 2mm; }
-  .back .logo { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: .85; position: relative; }
+  .back .logo { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: 1.1; position: relative; max-width: 100%; padding: 0 7mm; box-sizing: border-box; }
+  .back .logo br + span { display: inline-block; margin-top: .15em; }
 
   /* ---------- rub: zákon 42×60 ---------- */
   .back.b-zakon { background: var(--black); color: var(--koa); }
@@ -199,7 +200,7 @@
   .back.b-zakon .kicker { font-family: var(--head); font-size: 2.4mm; letter-spacing: .3em; color: #fff; position: relative; }
   .back.b-zakon .para { font-family: var(--head); font-weight: 700; font-size: 26mm; line-height: 1; margin: 1mm 0; position: relative; }
   .back.b-zakon .label { font-family: var(--head); font-weight: 700; font-size: 6mm; letter-spacing: .12em; color: #fff; position: relative; }
-  .back.b-zakon .logo { font-size: 3mm; margin-top: 3mm; color: var(--koa); letter-spacing: .1em; }
+  .back.b-zakon .logo { font-size: 3mm; margin-top: 3mm; color: var(--koa); letter-spacing: .1em; padding: 0 5mm; }
 
   /* ---------- rub: hlasovací lístek 63×88 ---------- */
   .back.b-hlas { background: var(--koa); color: var(--black); }
@@ -286,18 +287,18 @@
       return '<div class="back b-hlas"><div class="in"><div class="dots"></div><div class="frame"></div>' +
         '<div class="kicker">HLASOVACÍ LÍSTEK</div>' + ik('razitko') +
         '<div class="label">Hlasuj<br>tajně</div>' +
-        '<div class="logo">Vládní <span>zmozněnec</span></div></div></div>';
+        '<div class="logo">Vládní<br><span>zmozněnec</span></div></div></div>';
     },
     role: function () {
       return '<div class="back b-role"><div class="in"><div class="dots"></div><div class="frame"></div>' +
         '<div class="kicker">PŘÍSNĚ TAJNÉ</div><div class="q">?</div>' +
-        '<div class="logo">Vládní <span>zmozněnec</span></div></div></div>';
+        '<div class="logo">Vládní<br><span>zmozněnec</span></div></div></div>';
     },
     clen: function () {
       return '<div class="back b-clen"><div class="in"><div class="dots"></div><div class="frame"></div>' +
         '<div class="kicker">PROVĚRKA NBÚ</div><div class="znak">' + ik('lupa') + '</div>' +
         '<div class="label">Stranická<br>příslušnost</div><div class="pozn">ukaž jen Prezidentovi</div>' +
-        '<div class="logo">Vládní <span>zmozněnec</span></div></div></div>';
+        '<div class="logo">Vládní<br><span>zmozněnec</span></div></div></div>';
     }
   };
   // druhy: pole 'zakon' | 'hlas' | 'role' | 'clen' | null v pořadí jako na líci; sloupce: šířka mřížky
@@ -332,7 +333,7 @@
     return '<div class="card role ' + r.tym + '"><div class="in">' +
       '<div class="kicker">TVOJE TAJNÁ ROLE</div>' +
       '<div class="label">' + esc(label) + '</div>' +
-      '<div class="slot"><img src="img/portrety/' + r.id + '.png" alt="" onerror="this.remove()"><span class="ph">portrét<br>' + esc(r.jmeno) + '</span></div>' +
+      '<div class="slot"><img src="img/portrety/' + r.id + '.jpg" alt="" onerror="this.remove()"><span class="ph">portrét<br>' + esc(r.jmeno) + '</span></div>' +
       '<div class="jmeno">' + esc(r.jmeno) + '</div>' +
       '<div class="strana">' + esc(r.strana) + '</div>' +
       '<div class="hlaska">' + esc(t(r.hlaska)) + '</div>' +
