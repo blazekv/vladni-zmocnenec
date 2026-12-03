@@ -17,10 +17,12 @@
 
   .cover { text-align: center; padding: 10mm 0 8mm; column-span: all; break-after: page; }
   .cover .kicker { font-family: var(--head); letter-spacing: .25em; text-decoration: underline; }
-  .cover .logo { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: .85; margin: 8mm 0; }
+  .cover .logo { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: 1; margin: 8mm 0; }
   .cover .logo .l1 { font-size: 64pt; color: var(--black); display: block; }
-  .cover .logo .l2 { font-size: 96pt; color: var(--koa); display: block; text-shadow: 4px 4px 0 var(--opo); }
+  .cover .logo .l2 { font-size: 60pt; color: var(--koa); display: block; margin-top: .25em; text-shadow: 4px 4px 0 var(--opo); }
   .cover .car { width: 120px; color: var(--koa); margin: 0 auto; }
+  .cover .car:has(img) { width: 110mm; }
+  .cover .car img { display: block; width: 100%; }
   .cover .icons { display: flex; justify-content: center; gap: 18px; font-size: 34px; margin-top: 6mm; }
   .cover .icons .o { color: var(--opo); } .cover .icons .k { color: var(--koa); }
 
@@ -83,7 +85,7 @@
     // --- titulka
     '<div class="cover"><div class="kicker">' + ST.PRAVIDLA.podtitul.toUpperCase() + '</div>' +
     '<div class="logo"><span class="l1">Vládní</span><span class="l2">zmozněnec</span></div>' +
-    '<div class="car">' + ST.IKONY.mustang + '</div>' +
+    '<div class="car">' + ST.titulniObrazek() + '</div>' +
     '<div class="icons"><span class="o">' + ik('list') + '</span><span class="k">' + ik('volant') + '</span><span>' + ik('razitko') + '</span><span class="k">' + ik('noviny') + '</span></div></div>' +
 
     // --- lore

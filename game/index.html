@@ -8,10 +8,12 @@
 <style>
   body { background: var(--black); color: #fff; min-height: 100vh; }
   main { max-width: 760px; margin: 0 auto; padding: 48px 16px; text-align: center; }
-  .logo { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: .85; }
+  .logo { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: 1; }
   .logo .l1 { font-size: clamp(48px, 12vw, 96px); display: block; }
-  .logo .l2 { font-size: clamp(72px, 18vw, 150px); color: var(--koa); text-shadow: 6px 6px 0 var(--opo); display: block; }
+  .logo .l2 { font-size: clamp(44px, 11vw, 100px); color: var(--koa); text-shadow: 6px 6px 0 var(--opo); display: block; margin-top: .25em; }
   .car { width: 200px; color: var(--koa); margin: 24px auto; }
+  .car:has(img) { width: min(480px, 90%); }
+  .car img { display: block; width: 100%; }
   .lead { line-height: 1.6; opacity: .9; }
   .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 32px 0; }
   .links a {
@@ -41,7 +43,7 @@
 <script>
   (function () {
     var ST = window.ST;
-    document.getElementById('car').innerHTML = ST.IKONY.mustang;
+    document.getElementById('car').innerHTML = ST.titulniObrazek();
     function render() {
       document.getElementById('lead').innerHTML = ST.t(ST.PRAVIDLA.uvodHry);
       ['lnk-r', 'lnk-p'].forEach(function (id) {

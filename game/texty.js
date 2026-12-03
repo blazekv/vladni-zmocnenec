@@ -135,61 +135,67 @@
   // ---------- zákony (6 opozičních, 11 koaličních) ----------
   var ZAKONY = {
     opozice: [
-      { nazev: 'Přijetí eura', ikona: 'list',
+      { nazev: 'Přijetí eura', obrazek: 'euro',
         popis: { satira: 'Konečně stejné ceny jako v Rakousku. Bohužel i ty ceny.',
                  hospodska: 'Pivo za dvě eura. Tak na zdraví, vy Bruselští.' } },
-      { nazev: 'Obnova Nové zelené úsporám', ikona: 'list',
+      { nazev: 'Obnova Nové zelené úsporám', obrazek: 'nzu-obnova',
         popis: { satira: 'Dotace na zateplení se vrací. Slíbil to i premiér, jen neřekl odkud.',
                  hospodska: 'Zateplíme baráky, ne kanceláře na ministerstvu.' } },
-      { nazev: 'Nezávislá ČT a ČRo', ikona: 'list',
+      { nazev: 'Nezávislá ČT a ČRo', obrazek: 'ct-cro-nezavisla',
         popis: { satira: 'Poplatek zůstává. Stejně jako redaktoři, kteří se ptají dvakrát.',
                  hospodska: 'Stovka a půl měsíčně a vláda ať mi do zpráv nesahá.' } },
-      { nazev: 'Akcelerační zóny v plném rozsahu', ikona: 'vetrnik',
+      { nazev: 'Akcelerační zóny v plném rozsahu', obrazek: 'akceleracni-zony',
         popis: { satira: 'Všech 110 zón pro větrníky a soláry. Starostové už vypisují referenda.',
                  hospodska: 'Větrník za každou vesnicí. Ať se Turkovi pořádně zatočí hlava.' } },
-      { nazev: 'Bezzásahová Šumava', ikona: 'list',
+      { nazev: 'Bezzásahová Šumava', obrazek: 'sumava',
         popis: { satira: 'Kůrovec dostane vlastní zónu klidu. Zmocněnec taky – padesát kilometrů od parku.',
                  hospodska: 'Les si poradí sám. Jen ho nechte bejt, vy s motorovkama.' } },
-      { nazev: 'ETS 2 s cenovým stropem', ikona: 'list',
+      { nazev: 'ETS 2 s cenovým stropem', obrazek: 'ets2-strop',
         popis: { satira: 'Povolenky ano, ale se stropem a výjimkou pro domácnosti. Kompromis, který nikoho nebaví.',
                  hospodska: 'Povolenky s ruční brzdou. Brusel bude mít klid a babička to platit nebude.' } }
     ],
     koalice: [
-      { nazev: 'Česko nezavede ETS 2', ikona: 'volant',
+      { nazev: 'Česko nezavede ETS 2', obrazek: 'ets2-ne',
         popis: { satira: 'Brusel povolenky neodložil? Nevadí. My je prostě nezavedeme.',
                  hospodska: 'Povolenky si Brusel může nalepit na čelo. My je nezavedem a hotovo.' } },
-      { nazev: '150 km/h na dálnicích', ikona: 'volant',
+      { nazev: '150 km/h na dálnicích', obrazek: 'dalnice-150',
         popis: { satira: 'Až po odborném posouzení bezpečnosti. Odborník: Filip Turek.',
                  hospodska: 'Zkouška na D3 dopadla výborně. Nikdo nestihl zabrzdit a stěžovat si.' } },
-      { nazev: 'Spalovák i po roce 2035', ikona: 'mustang',
+      { nazev: 'Spalovák i po roce 2035', obrazek: 'spalovak',
         popis: { satira: 'EU couvla ze 100 na 90 %. Zbylých deset procent vyfouká Turkův Mustang.',
                  hospodska: 'Brusel to vzdal. V8 žije, elektrokoloběžky brečí.' } },
-      { nazev: 'Zrušení poplatků ČT a ČRo', ikona: 'volant',
+      { nazev: 'Zrušení poplatků ČT a ČRo', obrazek: 'poplatky-zruseni',
         popis: { satira: 'Televize dostane peníze ze státního rozpočtu. A k nim vlídné rady, co vysílat.',
                  hospodska: 'Poplatky jdou pryč, prachy dá vláda. A kdo platí, ten objednává zprávy.' } },
-      { nazev: 'Dálniční známka bez zdražování', ikona: 'mustang',
+      { nazev: 'Dálniční známka bez zdražování', obrazek: 'dalnicni-znamka',
         popis: { satira: 'Valorizace zrušena. Inflace ať laskavě jezdí po okreskách.',
                  hospodska: 'Zdraží všechno, jen známka ne. Priority, pánové.' } },
-      { nazev: 'Strop na ceny paliv', ikona: 'volant',
+      { nazev: 'Strop na ceny paliv', obrazek: 'palivo-strop',
         popis: { satira: 'Maximální cena nafty každý den. Zmocněnec navrhuje platnost do roku 2060.',
                  hospodska: 'Pumpař smí vzít dvě pětky na litru. Zbytek ať si vydělá v hospodě.' } },
-      { nazev: 'Větrníky 1 500 m od domů', ikona: 'vetrnik',
+      { nazev: 'Větrníky 1 500 m od domů', obrazek: 'vetrniky-1500',
         popis: { satira: 'Větrník smí stát jen tam, kde ho nikdo neuvidí. Tedy nikde.',
                  hospodska: 'Větrník klidně, ale až za humny. Za humny souseda. V Polsku.' } },
-      { nazev: 'Nová zelená půjčkám', ikona: 'volant',
+      { nazev: 'Nová zelená půjčkám', obrazek: 'nzu-pujcky',
         popis: { satira: 'Místo dotací bezúročný úvěr a renovační pas. Hlavně ten pas.',
                  hospodska: 'Chceš zateplovat? Tak si půjč, ekologu.' } },
-      { nazev: 'Vlk jen trochu ohrožený', ikona: 'volant',
+      { nazev: 'Vlk jen trochu ohrožený', obrazek: 'vlk',
         popis: { satira: 'Vlk přeřazen z kriticky ohrožených na ohrožené. Ministr ŽP obráceně.',
                  hospodska: 'Vlk na Šumavě, Turek na ministerstvu. Jeden z nich tam nevydrží.' } },
-      { nazev: 'Granty jen pro hodné neziskovky', ikona: 'volant',
+      { nazev: 'Granty jen pro hodné neziskovky', obrazek: 'neziskovky',
         popis: { satira: 'Peníze dostanou jen ekologové, kteří souhlasí se zmocněncem. Zatím žádní.',
                  hospodska: 'Zelený džihádisti dostanou prd. Ať si přilepí ruku k silnici.' } },
-      { nazev: 'Vystoupení z Green Dealu', ikona: 'mustang',
+      { nazev: 'Vystoupení z Green Dealu', obrazek: 'green-deal-ven',
         popis: { satira: 'Zmocněnec pro Green Deal navrhuje zrušit Green Deal. Konečně efektivní úřad.',
                  hospodska: 'Horší než pětiletka, říká zmocněnec. Tak to zaříznem a jedem.' } }
     ]
   };
+
+  // ---------- obrázek na titulních stranách ----------
+  // img/titul/hlavni.png (scripts/ikony.ps1); dokud chybí, ukáže se původní Mustang
+  function titulniObrazek() {
+    return '<img src="img/titul/hlavni.png" alt="Hlavní obrázek hry" onerror="this.outerHTML = window.ST.IKONY.mustang">';
+  }
 
   // ---------- příběh (lore) ----------
   var LORE = {
@@ -282,11 +288,11 @@
   // ---------- koaliční tabule ----------
   var POLE = {
     prazdne: null,
-    proverka: { ikona: 'lupa', text: 'Prezident prověří stranickou příslušnost jednoho hráče.' },
-    nastupce: { ikona: 'ukazovacek', text: 'Prezident určí příštího kandidáta na Prezidenta.' },
-    unik: { ikona: 'unik', text: 'Prezident si tajně prohlédne 3 horní zákony.' },
-    kauza: { ikona: 'noviny', text: 'Prezident vyvolá mediální kauzu – jeden hráč odstupuje.' },
-    kauzaVeto: { ikona: 'noviny', text: 'Prezident vyvolá mediální kauzu. Odemyká se Prezidentské veto.' }
+    proverka: { obrazek: 'proverka', text: 'Prezident prověří stranickou příslušnost jednoho hráče.' },
+    nastupce: { obrazek: 'nastupce', text: 'Prezident určí příštího kandidáta na Prezidenta.' },
+    unik: { obrazek: 'unik', text: 'Prezident si tajně prohlédne 3 horní zákony.' },
+    kauza: { obrazek: 'kauza', text: 'Prezident vyvolá mediální kauzu – jeden hráč odstupuje.' },
+    kauzaVeto: { obrazek: 'kauza-veto', text: 'Prezident vyvolá mediální kauzu. Odemyká se Prezidentské veto.' }
   };
   var TABULE = [
     { hraci: '5–6 hráčů', slozeni: '1 koaličník + Turek. Turek ví, kdo je jeho spojenec.',
@@ -314,7 +320,7 @@
 
   window.ST = {
     TONY: TONY, get ton() { return ton; }, nastavTon: nastavTon, t: t,
-    IKONY: IKONY, ikona: ikona, POJMY: POJMY, ROLE: ROLE, ZAKONY: ZAKONY, LORE: LORE,
+    IKONY: IKONY, ikona: ikona, titulniObrazek: titulniObrazek, POJMY: POJMY, ROLE: ROLE, ZAKONY: ZAKONY, LORE: LORE,
     PRAVIDLA: PRAVIDLA, PLACKY: PLACKY, POLE: POLE, TABULE: TABULE, VYHRA: VYHRA, ROZDELENI: ROZDELENI
   };
 
