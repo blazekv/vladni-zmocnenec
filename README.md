@@ -23,6 +23,7 @@ docs/
   PROMPTY-KARIKATURY.md   prompty a referenční fotky pro generování karikatur
 scripts/portrety.ps1      zmenší originály portrétů na JPG pro karty
 portrety-originaly/       plné PNG originály portrétů (ignorováno gitem)
+Dockerfile, deploy/       produkční image (nginx) pro Docker / Coolify
 ```
 
 ### Dva tóny
@@ -60,6 +61,26 @@ pnpm preview
 
 Podrobnosti, včetně aktualizace seznamu poslanců z otevřených dat PSP ČR, jsou v
 [promo/README.md](promo/README.md).
+
+## Nasazení (Docker / Coolify)
+
+`Dockerfile` v kořeni repozitáře sestaví promo web včetně herních stránek a servíruje ho přes
+nginx na portu 80. Konfigurace nginx je v [deploy/nginx.conf](deploy/nginx.conf).
+
+```sh
+docker build -t vladni-zmoznenec .
+docker run --rm -p 8080:80 vladni-zmoznenec   # http://localhost:8080, hra na /hra/
+```
+
+V Coolify:
+
+1. **New Resource → Public/Private Repository** a vyberte tento repozitář a větev.
+2. **Build Pack:** `Dockerfile`, **Base Directory:** `/`, **Dockerfile Location:** `/Dockerfile`.
+3. **Ports Exposes:** `80`.
+4. Nastavte doménu (HTTPS zařídí Coolify) a dejte **Deploy**.
+
+Žádné proměnné prostředí ani perzistentní úložiště nejsou potřeba. Kontejner má vlastní healthcheck.
+Volitelně zapněte automatický deploy po pushi (webhook z GitHubu).
 
 ## Co se oproti originálu změnilo
 
