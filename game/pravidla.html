@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vládní zmozněnec – Pravidla</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  @page { size: A4 portrait; margin: 16mm 15mm; }
+  .doc {
+    max-width: 190mm; margin: 24px auto; padding: 18mm 16mm;
+    background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.15);
+    font-size: 10.5pt; line-height: 1.5;
+  }
+  @media (max-width: 700px) { .doc { margin: 0; padding: 20px 16px; } }
+  @media print { .doc { margin: 0; padding: 0; box-shadow: none; max-width: none; columns: 2; column-gap: 10mm; font-size: 9pt; } }
+
+  .cover { text-align: center; padding: 10mm 0 8mm; column-span: all; break-after: page; }
+  .cover .kicker { font-family: var(--head); letter-spacing: .25em; text-decoration: underline; }
+  .cover .logo { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: .85; margin: 8mm 0; }
+  .cover .logo .l1 { font-size: 64pt; color: var(--black); display: block; }
+  .cover .logo .l2 { font-size: 96pt; color: var(--koa); display: block; text-shadow: 4px 4px 0 var(--opo); }
+  .cover .car { width: 120px; color: var(--koa); margin: 0 auto; }
+  .cover .icons { display: flex; justify-content: center; gap: 18px; font-size: 34px; margin-top: 6mm; }
+  .cover .icons .o { color: var(--opo); } .cover .icons .k { color: var(--koa); }
+
+  h2 {
+    font-family: var(--head); font-weight: 700; text-transform: uppercase; font-size: 18pt;
+    margin: 1.2em 0 .4em; line-height: 1.1; display: inline-block; border-bottom: 3px solid var(--black);
+    break-after: avoid;
+  }
+  h3 { font-family: var(--head); font-size: 12pt; margin: 1em 0 .3em; text-transform: uppercase; break-after: avoid; }
+  p { margin: 0 0 .7em; }
+  ul { margin: 0 0 .8em; padding-left: 1.2em; }
+  li { margin-bottom: .25em; }
+  .lore p { font-style: italic; }
+  .goal { font-weight: 600; background: var(--koa-light); padding: 8px 10px; border-left: 4px solid var(--koa); }
+  .box {
+    color: var(--opo-dark); border-left: 6px double var(--opo); padding: 4px 0 4px 12px; margin: 0 0 1em; font-style: italic;
+    break-inside: avoid;
+  }
+  .box b:first-child { font-style: normal; text-transform: uppercase; display: block; }
+  .dir { font-style: italic; }
+  table.roles { border-collapse: collapse; width: 100%; margin: .5em 0 1em; font-size: 9.5pt; break-inside: avoid; }
+  table.roles th, table.roles td { border-bottom: 2px dotted var(--black); padding: 3px 4px; text-align: center; }
+  table.roles th:first-child, table.roles td:first-child { text-align: left; }
+  table.roles tr.o td { color: var(--opo); } table.roles tr.k td { color: var(--koa-dark); }
+  .power { display: grid; grid-template-columns: 40px 1fr; gap: 10px; margin-bottom: .8em; break-inside: avoid; }
+  .power .ico { font-size: 34px; color: var(--koa-dark); }
+  .power h3 { margin-top: 0; }
+  .lic { font-size: 9pt; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 9pt; }
+  .tiles span { white-space: nowrap; }
+  .tiles .o { color: var(--opo); } .tiles .k { color: var(--koa-dark); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="texty.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ST = window.ST, t = ST.t, ik = ST.ikona, P = ST.POJMY;
+
+  function render() {
+    document.title = 'Vládní zmozněnec – Pravidla (' + ST.TONY[ST.ton] + ')';
+    var roleRows =
+      '<tr><th># hráčů</th>' + ST.ROZDELENI.map(function (r) { return '<th>' + r.hraci + '</th>'; }).join('') + '</tr>' +
+      '<tr class="o"><td>Opozice</td>' + ST.ROZDELENI.map(function (r) { return '<td>' + r.opozice + '</td>'; }).join('') + '</tr>' +
+      '<tr class="k"><td>Koalice</td>' + ST.ROZDELENI.map(function (r) { return '<td>' + r.koalice + '+T</td>'; }).join('') + '</tr>';
+
+    var zakonySeznam =
+      ST.ZAKONY.opozice.map(function (z) { return '<span class="o">● ' + z.nazev + '</span>'; }).join('') +
+      ST.ZAKONY.koalice.map(function (z) { return '<span class="k">● ' + z.nazev + '</span>'; }).join('');
+
+    function pocet(tym) { return ST.ROLE.filter(function (r) { return r.tym === tym; }).length; }
+    var obsazeni = ST.ROLE.map(function (r) {
+      return r.jmeno + ' (' + (r.tym === 'opozice' ? P.opozice : r.tym === 'koalice' ? P.koalice : P.turek) + ')';
+    }).join(', ');
+
+    var h = '<article class="doc">' +
+
+    // --- titulka
+    '<div class="cover"><div class="kicker">' + ST.PRAVIDLA.podtitul.toUpperCase() + '</div>' +
+    '<div class="logo"><span class="l1">Secret</span><span class="l2">Turek</span></div>' +
+    '<div class="car">' + ST.IKONY.mustang + '</div>' +
+    '<div class="icons"><span class="o">' + ik('list') + '</span><span class="k">' + ik('volant') + '</span><span>' + ik('razitko') + '</span><span class="k">' + ik('noviny') + '</span></div></div>' +
+
+    // --- lore
+    '<section class="lore"><h2>Jak se to stalo</h2>' + t(ST.LORE).map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</section>' +
+
+    // --- přehled
+    '<h2>Přehled</h2>' +
+    '<p>' + t(ST.PRAVIDLA.uvodHry) + '</p>' +
+    '<p>Na začátku hry dostane každý hráč tajně jednu ze tří rolí: <b>Opozice</b>, <b>Koalice</b>, nebo <b>Turek</b>. ' +
+    'Opozice má většinu, ale nikdo s jistotou neví, kdo je kdo. Koaličníci se musí spolehnout na utajení a sabotáž. ' +
+    'Turek hraje za Koalici a koaličníci znají jeho totožnost od začátku. Turek ale své spojence (ve hře 7+ hráčů) nezná a musí je odhalit.</p>' +
+    '<p class="goal">Opozice vyhrává prosazením pěti opozičních zákonů, nebo když Turka smete mediální kauza. ' +
+    'Koalice vyhrává prosazením šesti koaličních zákonů, nebo když je Turek po třetím koaličním zákonu zvolen Ministrem ŽP.</p>' +
+    '<p>Kdykoli projde koaliční zákon, vláda posílí a Prezident získá jednorázovou pravomoc, kterou musí použít, než začne další kolo. ' +
+    'Nezáleží na tom, za jaký tým Prezident hraje – i opoziční hráč může být v pokušení prosadit koaliční zákon, aby získal novou pravomoc.</p>' +
+
+    // --- cíl
+    '<h2>Cíl hry</h2>' +
+    '<p>Každý hráč má tajnou identitu – patří buď k Opozici, nebo ke Koalici.</p>' +
+    '<p><b>Opozice vyhrává, pokud:</b></p><ul><li>je prosazeno pět opozičních zákonů, <i>nebo</i></li><li>Turek je zatažen do mediální kauzy.</li></ul>' +
+    '<p><b>Koalice vyhrává, pokud:</b></p><ul><li>je prosazeno šest koaličních zákonů, <i>nebo</i></li><li>Turek je zvolen Ministrem ŽP kdykoli poté, co byl prosazen třetí koaliční zákon.</li></ul>' +
+
+    // --- obsah
+    '<h2>Obsah hry</h2><ul>' +
+    '<li><b>17</b> zákonů (6 opozičních, 11 koaličních)</li>' +
+    '<li><b>' + ST.ROLE.length + '</b> karet tajných rolí (' + pocet('opozice') + ' opozičních, ' + pocet('koalice') + ' koaličních, 1 Turek)</li>' +
+    '<li><b>10</b> karet stranické příslušnosti (Prověrka NBÚ): 6 opozičních, 4 koaliční</li>' +
+    '<li><b>10</b> obálek (nejsou součástí tisku)</li>' +
+    '<li><b>10</b> hlasovacích lístků ANO a <b>10</b> lístků NE</li>' +
+    '<li><b>1</b> ukazatel Vládní krize (libovolný žeton nebo mince)</li>' +
+    '<li><b>1</b> karta Balíček zákonů, <b>1</b> karta Odhozené zákony</li>' +
+    '<li><b>1</b> opoziční tabule a <b>3</b> koaliční tabule</li>' +
+    '<li><b>1</b> placka Prezident a <b>1</b> placka Ministr ŽP</li></ul>' +
+    '<p>Karty rolí: ' + obsazeni + '. Karikatury postav jsou čistě parodické.</p>' +
+    '<div class="tiles">' + zakonySeznam + '</div>' +
+
+    // --- příprava
+    '<h2>Příprava</h2>' +
+    '<p>Vyberte koaliční tabuli podle počtu hráčů a položte ji vedle opoziční tabule. Zamíchejte 11 koaličních a 6 opozičních zákonů do jednoho balíčku a položte ho lícem dolů na kartu Balíček zákonů.</p>' +
+    '<p>Pro každého hráče připravte obálku s kartou tajné role, odpovídající kartou stranické příslušnosti, jedním lístkem ANO a jedním lístkem NE. Rozdělení rolí určete podle tabulky:</p>' +
+    '<table class="roles">' + roleRows + '</table>' +
+    '<p>Opoziční karta role patří vždy k opoziční kartě příslušnosti; koaliční karta role i karta Turka patří vždy ke koaliční kartě příslušnosti. ' +
+    '<i>Nezapomeňte na správný počet běžných koaličníků navíc k Turkovi!</i> Postav je víc než hráčů: karty rolí roztřiďte podle týmu, každou hromádku zamíchejte a lízněte z ní potřebný počet. Nepoužité karty rolí vraťte do krabice, aniž byste je ukázali. ' +
+    'Obálky zamíchejte a každý hráč si jednu náhodně vybere.</p>' +
+    '<div class="box"><b>Proč jsou karty role i příslušnosti?</b>Hra obsahuje prověrku, při které se hráč dozví tým jiného hráče. ' +
+    'Ta funguje jen tehdy, když se tím neprozradí Turek. Proto má každý hráč obě karty – Turkova karta příslušnosti ukazuje jen Koalici, nic víc. ' +
+    'Opozice, která odhalí koaličníka, musí sama přijít na to, zda našla běžného koaličníka, nebo jejich lídra.</div>' +
+    '<p>Až si všichni tajně prohlédnou svou roli, náhodně určete prvního kandidáta na Prezidenta a předejte mu obě placky – Prezident i Ministr ŽP.</p>' +
+
+    '<h3>Noční fáze – 5 až 6 hráčů</h3><ul class="dir">' +
+    '<li>Všichni zavřete oči.</li>' +
+    '<li>Koaličník a Turek, otevřete oči a podívejte se na sebe.</li>' +
+    '<li>[dlouhá pauza]</li>' +
+    '<li>Všichni zavřete oči.</li>' +
+    '<li>Všichni otevřete oči. Pokud je někdo zmatený nebo se něco pokazilo, řekněte to teď.</li></ul>' +
+
+    '<h3>Noční fáze – 7 až 10 hráčů</h3><ul class="dir">' +
+    '<li>Všichni zavřete oči a natáhněte před sebe ruku v pěst.</li>' +
+    '<li>Koaličníci, kteří NEJSOU Turek, otevřete oči a podívejte se na sebe.</li>' +
+    '<li>Turku, nech oči zavřené, ale zvedni palec nahoru.</li>' +
+    '<li>Koaličníci, zapamatujte si, kdo má zvednutý palec – to je Turek.</li>' +
+    '<li>[dlouhá pauza]</li>' +
+    '<li>Všichni zavřete oči a dejte ruce dolů.</li>' +
+    '<li>Všichni otevřete oči. Pokud je někdo zmatený nebo se něco pokazilo, řekněte to teď.</li></ul>' +
+
+    // --- průběh
+    '<h2>Průběh hry</h2>' +
+    '<p>Hra se hraje na kola. Každé kolo má <b>Volby</b> (sestavení vlády), <b>Legislativu</b> (přijetí zákona) a <b>Výkonnou moc</b> (použití pravomoci).</p>' +
+
+    '<h3>Volby</h3>' +
+    '<p><b>1. Předání kandidatury na Prezidenta.</b> Na začátku kola se placka Prezident posune po směru hodinových ručiček k dalšímu hráči, který se stává kandidátem na Prezidenta.</p>' +
+    '<p><b>2. Nominace Ministra ŽP.</b> Kandidát na Prezidenta zvolí kandidáta na Ministra ŽP tím, že předá placku Ministr ŽP libovolnému volitelnému hráči. ' +
+    'Kandidát na Prezidenta může nominaci se stolem libovolně probírat, aby získal podporu.</p>' +
+    '<p><b>Volitelnost:</b> Naposledy <i>zvolený</i> Prezident a Ministr ŽP mají „omezení mandátu“ a nemohou být nominováni na Ministra ŽP.</p>' +
+    '<div class="box"><b>K volitelnosti</b>• Omezení se týká naposledy zvolených, ne naposledy nominovaných.<br>' +
+    '• Omezení se týká jen nominace na Ministra ŽP; Prezidentem může být kdokoli, i ten, kdo byl právě ministrem.<br>' +
+    '• Pokud ve hře zbývá jen pět hráčů, je nevolitelný pouze naposledy zvolený Ministr ŽP; poslední Prezident nominován být může.<br>' +
+    '• Volitelnost ovlivňují ještě Prezidentské veto a Vládní krize – k nim se dostaneme v příslušných kapitolách.</div>' +
+    '<p><b>3. Hlasování Sněmovny.</b> Jakmile je navržen volitelný kandidát na Ministra ŽP, hráči mohou vládu probírat, dokud nejsou všichni připraveni hlasovat. ' +
+    'Hlasují všichni hráči, <i>včetně kandidátů</i>. Lístky ANO/NE otočí všichni naráz, takže hlasování je veřejné.</p>' +
+    '<p><b>Při rovnosti hlasů nebo většině NE:</b> vláda neprochází. Kandidát na Prezidenta přichází o svou šanci, placka Prezident se posune dál po směru hodinových ručiček a ukazatel Vládní krize se posune o jedno pole.</p>' +
+    '<p><b>' + P.krize + ':</b> Pokud Sněmovna odmítne tři vlády za sebou, nastává <b>' + P.letna + '</b>. ' + t(ST.PRAVIDLA.letnaFlavor) + ' ' +
+    'Okamžitě odhalte horní zákon z balíčku a přijměte ho. Případnou pravomoc tohoto zákona ignorujte, ale ukazatel krize se vynuluje a všechna omezení mandátu se ruší – v příštích volbách je Ministrem ŽP volitelný každý. ' +
+    'Pokud v balíčku zbývají méně než tři zákony, zamíchejte je s odhozenými a vytvořte nový balíček.</p>' +
+    '<p><i>Kdykoli je lícem nahoru přijat nový zákon, ukazatel krize se vynuluje – ať už ho přijala zvolená vláda, nebo rozzlobená Letná.</i></p>' +
+    '<p><b>Při většině ANO:</b> kandidáti se stávají novým Prezidentem a Ministrem ŽP.</p>' +
+    '<p class="goal">Pokud už byly přijaty alespoň tři koaliční zákony: zeptejte se, zda je nový Ministr ŽP Turek. Pokud ano, Prezident ho právě jmenoval ministrem životního prostředí, hra končí a Koalice vyhrává. Pokud ne, všichni s jistotou vědí, že tento ministr Turek není.</p>' +
+    '<p>Pokračujte Legislativou.</p>' +
+
+    '<h3>Legislativa</h3>' +
+    '<p>Prezident a Ministr ŽP spolu tajně přijímají nový zákon. Prezident lízne tři horní zákony z balíčku, tajně si je prohlédne a jeden odhodí lícem dolů na Odhozené. ' +
+    'Zbylé dva předá Ministrovi ŽP, ten si je tajně prohlédne, jeden odhodí lícem dolů a druhý přijme – položí ho lícem nahoru na příslušnou tabuli.</p>' +
+    '<p>Slovní i neslovní komunikace mezi Prezidentem a Ministrem ŽP je zakázána. Nesmí vybírat zákony náhodně, míchat je před odhozením ani dělat nic „chytrého“, čím by se vyhnuli tajné a úmyslné volbě. ' +
+    'Prezident předává oba zákony naráz, ne po jednom, aby nesledoval reakci ministra. Pokoušet se prozradit obsah ruky náhodou nebo jiným neobvyklým postupem je proti duchu hry. Nedělejte to.</p>' +
+    '<p><b>Odhozené zákony se nikdy neukazují ostatním.</b> Hráči se musí spolehnout na slovo Prezidenta a Ministra ŽP – a ti smí lhát.</p>' +
+    '<div class="box"><b>O lhaní</b>Někteří hráči často vědí víc než ostatní – Prezident a ministr vidí zákony, prověřující Prezident vidí příslušnost. O skryté informaci můžete ve hře Vládní zmozněnec vždy lhát. ' +
+    'Pravdu MUSÍTE říct jen ve chvílích, které končí hru kvůli Turkovi: hráč, který je Turek, to musí přiznat, když je zatažen do kauzy, nebo když je po třetím koaličním zákonu zvolen Ministrem ŽP.</div>' +
+    '<p>Pokud na konci Legislativy zbývají v balíčku méně než tři zákony, zamíchejte je s odhozenými do nového balíčku. Nepoužité zákony nikdy neodhalujte a nedávejte je prostě navrch nového balíčku.</p>' +
+    '<p>Pokud vláda přijala koaliční zákon, který zakryl pole s pravomocí, úřadující Prezident ji použije – pokračujte Výkonnou mocí. ' +
+    'Pokud byl přijat opoziční zákon nebo koaliční zákon bez pravomoci, začíná nové kolo s novými volbami.</p>' +
+
+    '<h3>Výkonná moc</h3>' +
+    '<p>Pokud nově přijatý koaliční zákon uděluje prezidentskou pravomoc, Prezident ji musí použít, než začne další kolo. ' +
+    'Předtím může vše probírat s ostatními, ale rozhoduje sám. Hra nepokračuje, dokud pravomoc nepoužije. Pravomoci jsou jednorázové – nesčítají se a nepřecházejí do dalších kol.</p>' +
+
+    '<h2>Prezidentské pravomoci</h2>' +
+    '<div class="power">' + ik('lupa') + '<div><h3>' + P.proverka + '</h3><p>Prezident vybere hráče k prověrce. Ten mu předá svou kartu stranické příslušnosti (ne kartu role!). Prezident ji tajně prohlédne a vrátí. ' +
+    'O výsledku může mluvit (nebo lhát) podle svého uvážení. Žádný hráč nesmí být prověřen dvakrát za hru.</p></div></div>' +
+    '<div class="power">' + ik('ukazovacek') + '<div><h3>' + P.nastupce + '</h3><p>Prezident vybere libovolného jiného hráče jako příštího kandidáta na Prezidenta a předá mu placku Prezident. ' +
+    'Prezidentem se může stát kdokoli, i hráč s omezeným mandátem. Nový kandidát nominuje volitelného Ministra ŽP a volby probíhají jako obvykle.</p>' +
+    '<p><b>Jmenování nástupce nepřeskakuje žádné hráče. Po těchto volbách se placka Prezident vrací hráči nalevo od Prezidenta, který nástupce jmenoval.</b> ' +
+    'Pokud Prezident jmenuje hráče, který je v pořadí další, ten kandiduje dvakrát po sobě – jednou jako nástupce a jednou v běžném pořadí.</p></div></div>' +
+    '<div class="power">' + ik('unik') + '<div><h3>' + P.unik + '</h3><p>Prezident si tajně prohlédne tři horní zákony v balíčku a vrátí je navrch ve stejném pořadí.</p></div></div>' +
+    '<div class="power">' + ik('noviny') + '<div><h3>' + P.kauza + '</h3><p>Prezident zatáhne jednoho hráče do kauzy slovy: „Formálně tě zatahuji do kauzy, [jméno].“ ' +
+    t(ST.PRAVIDLA.kauzaTurek) + ' Pokud to Turek nebyl, stůl se <b>nedozví</b>, zda odstoupil opoziční nebo koaliční hráč; nový poměr sil musí hráči odhadnout sami. ' +
+    'Odstoupivší hráč opouští hru a nesmí mluvit, hlasovat ani kandidovat.</p></div></div>' +
+
+    '<h2>' + P.veto + '</h2>' +
+    '<p>Prezidentské veto se odemyká po přijetí pátého koaličního zákona. Při všech dalších Legislativách získává vláda trvalou možnost zahodit celou agendu, pokud s tím souhlasí <b>oba</b> – Prezident i Ministr ŽP.</p>' +
+    '<p>Prezident lízne tři zákony, jeden odhodí a dva předá ministrovi jako obvykle. Ministr ŽP pak může místo přijetí zákona říct: „Navrhuji tuto agendu vetovat.“ ' +
+    'Pokud Prezident souhlasí slovy „Souhlasím s vetem“, oba zákony se odhodí a placka Prezident jde dál jako obvykle. Pokud Prezident nesouhlasí, ministr musí jeden zákon přijmout.</p>' +
+    '<p>Každé použití veta znamená nečinnou vládu a posouvá ukazatel Vládní krize o jedno pole.</p>' +
+
+    '<h2>Strategické tipy</h2><ul>' + t(ST.PRAVIDLA.tipy).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+
+    '<h2>Licence a poděkování</h2><div class="lic">' +
+    '<p>Vládní zmozněnec je neoficiální, nekomerční předělávka hry <b>Secret Hitler</b>, kterou vytvořili Mike Boxleiter, Tommy Maranges a Mac Schubert (<a href="https://www.secrethitler.com">secrethitler.com</a>). ' +
+    'Originál i tato předělávka jsou šířeny pod licencí <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons BY-NC-SA 4.0</a>: smíte sdílet a upravovat, ale musíte uvést autory, nesmíte hru prodávat a úpravy musíte šířit pod stejnou licencí.</p>' +
+    '<p><b>Co jsme změnili:</b> nové téma (česká politika 2026), přejmenované týmy (Liberálové → Opozice, Fašisté → Koalice, Hitler → Turek), funkce (President → Prezident, Chancellor → Ministr ŽP), hlasování (Ja/Nein → ANO/NE), pravomoci (Investigate → Bezpečnostní prověrka NBÚ, Special Election → Prezident jmenuje nástupce, Policy Peek → Únik z vládní porady, Execution → Mediální kauza, Veto → Prezidentské veto), Election Tracker → Vládní krize / Demonstrace na Letné, nové texty, příběh a grafika. Herní mechaniky zůstaly beze změny.</p>' +
+    '<p>Všechny postavy jsou satirické karikatury veřejně činných osob; jejich hlášky jsou smyšlené a nejde o skutečné citace.</p>' +
+    '<p>' + t(ST.PRAVIDLA.dekujeme) + '</p></div>' +
+    '</article>';
+
+    document.getElementById('root').innerHTML = h;
+  }
+  ST.toolbar('Pravidla', render);
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vládní zmozněnec – Print and Play</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+
+  .page {
+    width: 297mm; height: 210mm;
+    margin: 10mm auto; padding: 10mm;
+    background: #fff; position: relative; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+    page-break-after: always; break-after: page;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media print { .page { margin: 0; box-shadow: none; } }
+  .note {
+    font-family: var(--head); font-size: 3.2mm; letter-spacing: .05em;
+    align-self: flex-start; margin: 0 0 3mm 7mm; text-transform: uppercase;
+  }
+
+  /* ---------- titulní strana ---------- */
+  .title-page { justify-content: center; background: var(--black); color: #fff; }
+  .logo { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: .85; text-align: center; }
+  .logo .l1 { font-size: 34mm; color: #fff; letter-spacing: .02em; }
+  .logo .l2 { font-size: 52mm; color: var(--koa); text-shadow: 2mm 2mm 0 var(--opo); }
+  .title-page .sub { font-family: var(--head); font-size: 6mm; letter-spacing: .3em; margin-top: 8mm; }
+  .title-page .car { width: 110mm; color: var(--koa); margin-top: 6mm; }
+  .title-page .lic { position: absolute; bottom: 8mm; font-size: 2.6mm; opacity: .7; text-align: center; width: 80%; }
+
+  /* ---------- mřížky ---------- */
+  .grid { display: grid; }
+  .grid > * { outline: .25mm solid var(--cut); }
+  .grid-cards { grid-template-columns: repeat(4, 63mm); grid-auto-rows: 88mm; }
+  .grid-tiles { grid-template-columns: repeat(6, 42mm); grid-auto-rows: 60mm; }
+
+  /* ---------- zákony ---------- */
+  .tile { padding: 2mm; background: #fff; }
+  .tile .in {
+    height: 100%; border-radius: 2mm; padding: 2mm 2mm 2.5mm;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    border: 1.4mm solid; position: relative;
+  }
+  .tile.koalice .in { border-color: var(--koa); background: var(--koa-light); color: var(--black); }
+  .tile.opozice .in { border-color: var(--opo); background: var(--opo-light); color: var(--opo-dark); }
+  .tile .typ { font-family: var(--head); font-weight: 700; font-size: 3.2mm; letter-spacing: .04em; text-transform: uppercase; }
+  .tile .typ small { display: block; font-weight: 400; font-size: 2.2mm; letter-spacing: .2em; }
+  .tile .ico { font-size: 11mm; margin: 1.5mm 0; }
+  .tile.koalice .ico { color: var(--koa-dark); }
+  .tile .ico.wide { width: 22mm; height: 10mm; }
+  .tile .nazev { font-family: var(--head); font-weight: 600; font-size: 3.1mm; line-height: 1.1; text-transform: uppercase; min-height: 7mm; }
+  .tile .popis { font-size: 2.05mm; line-height: 1.25; margin-top: auto; font-style: italic; }
+
+  /* ---------- karty 63×88 ---------- */
+  .card { padding: 2.5mm; background: #fff; }
+  .card .in {
+    height: 100%; border-radius: 3mm; padding: 3mm;
+    display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; overflow: hidden;
+  }
+  /* role */
+  .role.opozice .in { background: var(--opo); color: #fff; }
+  .role.koalice .in, .role.turek .in { background: var(--black); color: #fff; }
+  .role .kicker { font-family: var(--head); font-size: 3mm; letter-spacing: .2em; opacity: .85; }
+  .role .label { font-family: var(--head); font-weight: 700; font-size: 10mm; line-height: 1; text-transform: uppercase; margin: .5mm 0 2mm; }
+  .role.koalice .label, .role.turek .label { color: var(--koa); }
+  .role.turek .label { font-size: 13mm; }
+  .role .slot { width: 46mm; height: 38mm; color: #fff; }
+  .role .jmeno { font-family: var(--head); font-weight: 600; font-size: 4.4mm; margin-top: 2mm; line-height: 1.05; }
+  .role .strana { font-size: 2.6mm; letter-spacing: .08em; text-transform: uppercase; opacity: .85; margin-top: .6mm; }
+  .role .hlaska { font-size: 2.3mm; line-height: 1.3; font-style: italic; margin-top: auto; }
+  .role.turek .in { box-shadow: inset 0 0 0 1.2mm var(--koa); }
+
+  /* členství */
+  .clen .in { background: var(--paper); border: .8mm solid currentColor; }
+  .clen.opozice .in { color: var(--opo); }
+  .clen.koalice .in { color: var(--koa-dark); }
+  .clen .hlava { font-family: var(--head); font-weight: 600; font-size: 3.4mm; letter-spacing: .1em; display: flex; align-items: center; gap: 1.5mm; color: var(--black); }
+  .clen .hlava .ico { font-size: 6mm; }
+  .clen .rule { width: 100%; border-top: .6mm dotted var(--black); margin: 2mm 0 0; }
+  .clen .znak {
+    width: 40mm; height: 40mm; border-radius: 50%; margin: auto;
+    display: flex; align-items: center; justify-content: center;
+    background: currentColor; box-shadow: 0 0 0 1.2mm var(--paper), 0 0 0 2mm currentColor;
+  }
+  .clen .znak .ico { font-size: 24mm; color: #fff; }
+  .clen .label { font-family: var(--head); font-weight: 700; font-size: 9mm; text-transform: uppercase; line-height: 1; }
+  .clen .pozn { font-size: 2.1mm; color: var(--black); margin-top: 1mm; }
+
+  /* hlasovací lístky */
+  .vote .in { justify-content: center; }
+  .vote.ano .in { background: #fff; border: 1.4mm double var(--black); color: var(--black); }
+  .vote.ne .in { background: var(--black); color: #fff; }
+  .vote .ico { font-size: 26mm; }
+  .vote.ano .ico { color: var(--opo); }
+  .vote.ne .ico { color: var(--koa); }
+  .vote .big { font-family: var(--head); font-weight: 700; font-size: 22mm; line-height: 1; }
+  .vote .small { font-size: 2.6mm; letter-spacing: .2em; margin-top: 2mm; text-transform: uppercase; }
+
+  /* hromádky */
+  .pile .in { background: #eee; border: .8mm dashed var(--grey); justify-content: center; color: var(--black); }
+  .pile .ico { font-size: 24mm; color: var(--grey); }
+  .pile .big { font-family: var(--head); font-weight: 700; font-size: 9mm; line-height: 1; margin-top: 4mm; text-transform: uppercase; }
+  .pile .small { font-family: var(--head); font-size: 5mm; margin-top: 3mm; letter-spacing: .1em; }
+
+  /* ---------- placky ---------- */
+  .placard { width: 270mm; border: .25mm solid var(--cut); }
+  .placard .panel { height: 70mm; display: flex; align-items: center; justify-content: center; }
+  .placard .fold { border-top: .5mm dashed var(--grey); position: relative; }
+  .placard .fold span { position: absolute; left: -12mm; top: -2mm; font-size: 2.4mm; font-family: var(--head); color: var(--grey); }
+  .placard .name { transform: rotate(180deg); font-family: var(--head); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+  .placard.prez .name { font-size: 30mm; color: var(--opo); }
+  .placard.min .panel.front { background: var(--black); }
+  .placard.min .name { font-size: 26mm; color: var(--koa); }
+  .placard .info { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6mm; padding: 0 8mm; align-items: start; width: 100%; height: 100%; padding-top: 6mm; }
+  .placard .info h4 { font-family: var(--head); margin: 0 0 2mm; font-size: 4.2mm; text-transform: uppercase; border-bottom: .6mm solid var(--black); padding-bottom: 1mm; }
+  .placard .info p { font-size: 2.8mm; line-height: 1.35; margin: 0 0 1.5mm; }
+  .placard .glue { height: 18mm; background: repeating-linear-gradient(45deg, #f2f2f2 0 3mm, #fff 3mm 6mm); display: flex; align-items: center; justify-content: center; font-family: var(--head); font-size: 3mm; color: var(--grey); letter-spacing: .2em; }
+
+  /* ---------- tabule ---------- */
+  .board {
+    width: 277mm; height: 190mm; border-radius: 4mm; padding: 6mm 7mm;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 4mm; color: #fff;
+  }
+  .board.opozice { background: var(--opo); }
+  .board.koalice { background: var(--black); box-shadow: inset 0 0 0 2mm var(--koa); }
+  .board header { display: flex; align-items: baseline; justify-content: space-between; }
+  .board h2 { font-family: var(--head); font-weight: 700; font-size: 16mm; margin: 0; line-height: 1; text-transform: uppercase; letter-spacing: .04em; }
+  .board.koalice h2 { color: var(--koa); }
+  .board .hraci { font-family: var(--head); font-size: 6mm; letter-spacing: .08em; text-transform: uppercase; }
+  .slots { display: flex; gap: 3mm; justify-content: center; }
+  .slotz {
+    width: 43mm; height: 61mm; border-radius: 2mm; padding: 3mm;
+    border: .6mm dashed rgba(255,255,255,.7); background: rgba(255,255,255,.1);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2mm;
+    position: relative;
+  }
+  .slotz .num { position: absolute; top: 1.5mm; left: 2.5mm; font-family: var(--head); font-size: 4mm; opacity: .6; }
+  .slotz .ico { font-size: 13mm; }
+  .board.koalice .slotz .ico { color: var(--koa); }
+  .slotz p { margin: 0; font-size: 2.6mm; line-height: 1.3; }
+  .slotz.win { background: #fff; color: var(--black); border-style: solid; }
+  .slotz.win b { font-family: var(--head); font-size: 5mm; text-transform: uppercase; line-height: 1.05; }
+  .slotz.win p { font-size: 2.4mm; font-style: italic; }
+  .slotz.danger { box-shadow: 0 0 0 .8mm var(--koa); }
+  .board .banner {
+    background: var(--koa); color: var(--black); font-family: var(--head); font-weight: 600; font-size: 4.6mm;
+    text-transform: uppercase; letter-spacing: .03em; padding: 2mm 4mm; border-radius: 2mm; text-align: center;
+  }
+  .board .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; font-size: 3mm; }
+  .board .foot .comp { font-family: var(--head); font-size: 4.6mm; letter-spacing: .03em; }
+  .board .car { width: 38mm; color: var(--koa); }
+  .board .bike { width: 38mm; color: #fff; opacity: .8; }
+
+  .tracker { display: flex; align-items: center; gap: 3mm; background: rgba(0,0,0,.2); border-radius: 3mm; padding: 3mm 5mm; }
+  .tracker .lbl { font-family: var(--head); font-size: 5mm; text-transform: uppercase; margin-right: 2mm; }
+  .tracker .step { display: flex; flex-direction: column; align-items: center; gap: 1mm; font-size: 2.6mm; text-align: center; width: 30mm; }
+  .tracker .dot { width: 14mm; height: 14mm; border-radius: 50%; border: .8mm dotted #fff; display: flex; align-items: center; justify-content: center; }
+  .tracker .dot .ico { font-size: 9mm; }
+  .tracker .arrow { font-family: var(--head); font-size: 6mm; opacity: .7; }
+  .tracker .step.last .dot { background: #fff; color: var(--opo); border-style: solid; }
+
+  /* ---------- rubové strany (oboustranný tisk) ----------
+   * Rub má stejné rozměry, okraje, poznámku i mřížku jako líc. Celý list se zrcadlí podle
+   * zvolené hrany otáčení a obsah buněk se zrcadlí zpět, takže každý rub padne za svou kartu.
+   */
+  .page.rub { display: block; }
+  .rub .sheet { position: absolute; inset: 0; padding: 10mm; display: flex; flex-direction: column; align-items: center; }
+  .rub .note { visibility: hidden; }
+  .rub .grid > * { outline: none; }
+  body.flip-x .rub .sheet, body.flip-x .back > .in { transform: scaleX(-1); }
+  body.flip-y .rub .sheet, body.flip-y .back > .in { transform: scaleY(-1); }
+  .rub .tag {
+    position: absolute; top: 3mm; right: 4mm; font-family: var(--head); font-size: 3.4mm; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--grey);
+  }
+  .toolbar .sep { opacity: .5; }
+
+  /* ---------- rub: společné ---------- */
+  .back { position: relative; overflow: hidden; }
+  .back > .in {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .back .dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(currentColor .25mm, transparent .3mm);
+    background-size: 1.6mm 1.6mm; opacity: .12;
+  }
+  .back .frame { position: absolute; border-radius: 2mm; }
+  .back .logo { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: .85; position: relative; }
+
+  /* ---------- rub: zákon 42×60 ---------- */
+  .back.b-zakon { background: var(--black); color: var(--koa); }
+  .back.b-zakon .frame { inset: 4mm; border: .5mm solid var(--koa); }
+  .back.b-zakon .kicker { font-family: var(--head); font-size: 2.4mm; letter-spacing: .3em; color: #fff; position: relative; }
+  .back.b-zakon .para { font-family: var(--head); font-weight: 700; font-size: 26mm; line-height: 1; margin: 1mm 0; position: relative; }
+  .back.b-zakon .label { font-family: var(--head); font-weight: 700; font-size: 6mm; letter-spacing: .12em; color: #fff; position: relative; }
+  .back.b-zakon .logo { font-size: 3mm; margin-top: 3mm; color: var(--koa); letter-spacing: .1em; }
+
+  /* ---------- rub: hlasovací lístek 63×88 ---------- */
+  .back.b-hlas { background: var(--koa); color: var(--black); }
+  .back.b-hlas .frame { inset: 5mm; border: .8mm solid var(--black); }
+  .back.b-hlas .kicker { font-family: var(--head); font-size: 3mm; letter-spacing: .3em; position: relative; }
+  .back.b-hlas .ico { font-size: 22mm; margin: 3mm 0; position: relative; }
+  .back.b-hlas .label { font-family: var(--head); font-weight: 700; font-size: 8mm; line-height: 1; text-transform: uppercase; position: relative; }
+  .back.b-hlas .logo { font-size: 5mm; margin-top: 5mm; }
+  .back.b-hlas .logo span { color: #fff; text-shadow: .5mm .5mm 0 var(--black); }
+
+  /* ---------- rub: karta členství (prověrka NBÚ) ---------- */
+  .back.b-clen { background: var(--paper); color: var(--black); }
+  .back.b-clen .frame { inset: 5mm; border: .8mm solid var(--black); }
+  .back.b-clen .kicker { font-family: var(--head); font-size: 3mm; letter-spacing: .3em; position: relative; }
+  .back.b-clen .znak {
+    position: relative; width: 30mm; height: 30mm; border-radius: 50%; margin: 4mm 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--black); color: var(--paper); box-shadow: 0 0 0 1.2mm var(--paper), 0 0 0 2mm var(--black);
+  }
+  .back.b-clen .znak .ico { font-size: 18mm; }
+  .back.b-clen .label { font-family: var(--head); font-weight: 700; font-size: 6mm; line-height: 1.05; text-transform: uppercase; position: relative; }
+  .back.b-clen .pozn { font-size: 2.2mm; letter-spacing: .1em; text-transform: uppercase; margin-top: 1.5mm; position: relative; }
+  .back.b-clen .logo { font-size: 5mm; margin-top: 4mm; }
+  .back.b-clen .logo span { color: var(--koa); }
+
+  /* ---------- rub: tajná role ---------- */
+  .back.b-role { background: var(--opo-dark); color: #fff; }
+  .back.b-role .frame { inset: 5mm; border: .8mm solid var(--koa); }
+  .back.b-role .kicker { font-family: var(--head); font-size: 3mm; letter-spacing: .3em; position: relative; }
+  .back.b-role .q { font-family: var(--head); font-weight: 700; font-size: 36mm; line-height: 1; color: var(--koa); position: relative; }
+  .back.b-role .logo { font-size: 7mm; }
+  .back.b-role .logo span { color: var(--koa); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="texty.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ST = window.ST, t = ST.t, ik = ST.ikona, P = ST.POJMY;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function page(inner, cls, note) {
+    return '<section class="page ' + (cls || '') + '">' + (note ? '<div class="note">' + note + '</div>' : '') + inner + '</section>';
+  }
+  var STRIH = 'Stříhej podél šedých linek';
+
+  // ---- titulní strana ----
+  function titul() {
+    return page(
+      '<div class="logo"><div class="l1">Secret</div><div class="l2">Turek</div></div>' +
+      '<div class="sub">PRINT AND PLAY · ' + esc(ST.TONY[ST.ton].toUpperCase()) + '</div>' +
+      '<div class="car">' + ST.IKONY.mustang + '</div>' +
+      '<div class="lic">Neoficiální satirická předělávka hry Secret Hitler (Mike Boxleiter, Tommy Maranges, Mac Schubert, secrethitler.com), ' +
+      'licence CC BY-NC-SA 4.0. Nekomerční parodie, postavy jsou karikatury veřejně činných osob.</div>',
+      'title-page');
+  }
+
+  // ---- zákony ----
+  function zakon(z, tym) {
+    var wide = z.ikona === 'mustang' || z.ikona === 'kolo';
+    return '<div class="tile ' + tym + '"><div class="in">' +
+      '<div class="typ">' + (tym === 'koalice' ? 'Koaliční' : 'Opoziční') + '<small>zákon</small></div>' +
+      '<span class="ico' + (wide ? ' wide' : '') + '">' + ST.IKONY[z.ikona] + '</span>' +
+      '<div class="nazev">' + esc(z.nazev) + '</div>' +
+      '<div class="popis">' + esc(t(z.popis)) + '</div>' +
+      '</div></div>';
+  }
+  function zakony() {
+    var h = '', rub = [];
+    ST.ZAKONY.koalice.forEach(function (z) { h += zakon(z, 'koalice'); rub.push('zakon'); });
+    ST.ZAKONY.opozice.forEach(function (z) { h += zakon(z, 'opozice'); rub.push('zakon'); });
+    return { lic: page('<div class="grid grid-tiles">' + h + '</div>', '', STRIH + ' · 11 koaličních + 6 opozičních zákonů'), rub: rubArch('grid-tiles', rub, 6) };
+  }
+
+  // ---- rubové strany ----
+  var RUBY = {
+    zakon: function () {
+      return '<div class="back b-zakon"><div class="in"><div class="dots"></div><div class="frame"></div>' +
+        '<div class="kicker">SBÍRKA ZÁKONŮ</div><div class="para">§</div><div class="label">ZÁKON</div>' +
+        '<div class="logo">Vládní zmozněnec</div></div></div>';
+    },
+    hlas: function () {
+      return '<div class="back b-hlas"><div class="in"><div class="dots"></div><div class="frame"></div>' +
+        '<div class="kicker">HLASOVACÍ LÍSTEK</div>' + ik('razitko') +
+        '<div class="label">Hlasuj<br>tajně</div>' +
+        '<div class="logo">Secret <span>Turek</span></div></div></div>';
+    },
+    role: function () {
+      return '<div class="back b-role"><div class="in"><div class="dots"></div><div class="frame"></div>' +
+        '<div class="kicker">PŘÍSNĚ TAJNÉ</div><div class="q">?</div>' +
+        '<div class="logo">Secret <span>Turek</span></div></div></div>';
+    },
+    clen: function () {
+      return '<div class="back b-clen"><div class="in"><div class="dots"></div><div class="frame"></div>' +
+        '<div class="kicker">PROVĚRKA NBÚ</div><div class="znak">' + ik('lupa') + '</div>' +
+        '<div class="label">Stranická<br>příslušnost</div><div class="pozn">ukaž jen Prezidentovi</div>' +
+        '<div class="logo">Secret <span>Turek</span></div></div></div>';
+    }
+  };
+  // druhy: pole 'zakon' | 'hlas' | 'role' | 'clen' | null v pořadí jako na líci; sloupce: šířka mřížky
+  function rubArch(grid, druhy, sloupce) {
+    if (!druhy.some(Boolean)) return null;
+    var b = druhy.map(function (k) { return k ? RUBY[k]() : '<div></div>'; });
+    while (b.length % sloupce) b.push('<div></div>');   // doplnit řádek, aby se zrcadlil celý
+    return '<div class="grid ' + grid + '">' + b.join('') + '</div>';
+  }
+
+  // ---- placky ----
+  function placka(typ) {
+    var data = typ === 'prez' ? ST.PLACKY.prezident : ST.PLACKY.ministr;
+    var jmeno = typ === 'prez' ? P.prezident : P.ministr;
+    var info = data.map(function (s) {
+      return '<div><h4>' + esc(s.nadpis) + '</h4>' + s.body.map(function (b) { return '<p>• ' + esc(b) + '</p>'; }).join('') + '</div>';
+    }).join('');
+    return page(
+      '<div class="placard ' + typ + '">' +
+        '<div class="panel front"><div class="name">' + esc(jmeno) + '</div></div>' +
+        '<div class="fold"><span>PŘEHNI</span></div>' +
+        '<div class="panel"><div class="info">' + info + '</div></div>' +
+        '<div class="fold"><span>PŘEHNI</span></div>' +
+        '<div class="glue">LEPICÍ CHLOPEŇ</div>' +
+      '</div>',
+      '', STRIH + ' · přehni do stříšky, jméno míří ke spoluhráčům');
+  }
+
+  // ---- karty 63×88 ----
+  function roleKarta(r) {
+    var label = r.tym === 'opozice' ? P.opozice : r.tym === 'koalice' ? P.koalice : P.turek;
+    return '<div class="card role ' + r.tym + '"><div class="in">' +
+      '<div class="kicker">TVOJE TAJNÁ ROLE</div>' +
+      '<div class="label">' + esc(label) + '</div>' +
+      '<div class="slot"><img src="img/portrety/' + r.id + '.png" alt="" onerror="this.remove()"><span class="ph">portrét<br>' + esc(r.jmeno) + '</span></div>' +
+      '<div class="jmeno">' + esc(r.jmeno) + '</div>' +
+      '<div class="strana">' + esc(r.strana) + '</div>' +
+      '<div class="hlaska">' + esc(t(r.hlaska)) + '</div>' +
+      '</div></div>';
+  }
+  function clenKarta(tym) {
+    return '<div class="card clen ' + tym + '"><div class="in">' +
+      '<div class="hlava">' + ik('lupa') + 'PROVĚRKA NBÚ</div><div class="rule"></div>' +
+      '<div class="znak">' + ik(tym === 'opozice' ? 'list' : 'volant') + '</div>' +
+      '<div class="label">' + (tym === 'opozice' ? P.opozice : P.koalice) + '</div>' +
+      '<div class="pozn">stranická příslušnost</div>' +
+      '</div></div>';
+  }
+  function hlas(ano) {
+    return '<div class="card vote ' + (ano ? 'ano' : 'ne') + '"><div class="in">' +
+      ik(ano ? 'ano' : 'ne') +
+      '<div class="big">' + (ano ? 'ANO' : 'NE') + '</div>' +
+      '<div class="small">' + (ano ? 'pro vládu' : 'proti vládě') + '</div>' +
+      '</div></div>';
+  }
+  function hromadka(lizni) {
+    return '<div class="card pile"><div class="in">' + ik('balicek') +
+      '<div class="big">' + (lizni ? 'Balíček zákonů' : 'Odhozené zákony') + '</div>' +
+      '<div class="small">' + (lizni ? 'LÍZNI 3' : 'ODHOĎ 2') + '</div>' +
+      '</div></div>';
+  }
+  function karty() {
+    var c = [];   // [líc, druh rubu]
+    ST.ROLE.forEach(function (r) { c.push([roleKarta(r), 'role']); });
+    // příslušnost stačí pro 10 hráčů: max. 6 opozičních a 4 koaliční (vč. Turka)
+    for (var i = 0; i < 6; i++) c.push([clenKarta('opozice'), 'clen']);
+    for (i = 0; i < 4; i++) c.push([clenKarta('koalice'), 'clen']);
+    for (i = 0; i < 10; i++) c.push([hlas(true), 'hlas']);
+    for (i = 0; i < 10; i++) c.push([hlas(false), 'hlas']);
+    c.push([hromadka(true), null]); c.push([hromadka(false), null]);
+    var archy = [];
+    for (i = 0; i < c.length; i += 8) {
+      var kus = c.slice(i, i + 8);
+      archy.push({
+        lic: page('<div class="grid grid-cards">' + kus.map(function (k) { return k[0]; }).join('') + '</div>', '', STRIH),
+        rub: rubArch('grid-cards', kus.map(function (k) { return k[1]; }), 4)
+      });
+    }
+    return archy;
+  }
+
+  // ---- tabule ----
+  function opoziceTabule() {
+    var s = '';
+    for (var i = 1; i <= 5; i++) {
+      if (i === 5) s += '<div class="slotz win"><span class="num">5</span>' + ik('list') + '<b>Opozice vyhrává</b><p>' + esc(t(ST.VYHRA.opozice)) + '</p></div>';
+      else s += '<div class="slotz"><span class="num">' + i + '</span></div>';
+    }
+    var tr = '<div class="tracker"><span class="lbl">' + P.krize + '</span>' +
+      '<div class="step"><div class="dot"></div>start</div><span class="arrow">→</span>' +
+      '<div class="step"><div class="dot"></div>1. neúspěšná vláda</div><span class="arrow">→</span>' +
+      '<div class="step"><div class="dot"></div>2. neúspěšná vláda</div><span class="arrow">→</span>' +
+      '<div class="step last"><div class="dot">' + ik('letna') + '</div><b>' + P.letna + '</b>odhal a přijmi horní zákon</div>' +
+      '</div>';
+    return page('<div class="board opozice">' +
+      '<header><h2>' + P.opozice + '</h2><span class="hraci">opoziční zákony</span></header>' +
+      '<div class="slots">' + s + '</div>' + tr +
+      '<div class="foot"><span>' + esc(t(ST.PRAVIDLA.letnaFlavor)) + '</span><span class="bike">' + ST.IKONY.kolo + '</span></div>' +
+      '</div>');
+  }
+  function koaliceTabule(tb) {
+    var s = '';
+    tb.pole.forEach(function (key, i) {
+      var p = ST.POLE[key];
+      s += '<div class="slotz' + (i >= 2 ? ' danger' : '') + '"><span class="num">' + (i + 1) + '</span>' +
+        (p ? ik(p.ikona) + '<p>' + esc(p.text) + '</p>' : '') + '</div>';
+    });
+    s += '<div class="slotz win"><span class="num">6</span>' + ik('volant') + '<b>Koalice vyhrává</b><p>' + esc(t(ST.VYHRA.koalice)) + '</p></div>';
+    return page('<div class="board koalice">' +
+      '<header><h2>' + P.koalice + '</h2><span class="hraci">' + tb.hraci + '</span></header>' +
+      '<div class="slots">' + s + '</div>' +
+      '<div class="banner">' + esc(ST.VYHRA.turekPodminka) + '</div>' +
+      '<div class="foot"><span class="comp">' + esc(tb.hraci) + ': ' + esc(tb.slozeni) + '</span><span class="car">' + ST.IKONY.mustang + '</span></div>' +
+      '</div>');
+  }
+
+  // ---- oboustranný tisk: 'ne' = jen líc, 'x' = otočit na krátké straně, 'y' = na dlouhé straně ----
+  var REZIMY = { ne: 'Jen líc', x: 'Oboustranně – krátká hrana', y: 'Oboustranně – dlouhá hrana' };
+  var rezim = new URLSearchParams(location.search).get('rub');
+  if (!REZIMY[rezim]) { try { rezim = localStorage.getItem('vladni-zmoznenec-rub'); } catch (e) {} }
+  if (!REZIMY[rezim]) rezim = 'ne';
+
+  function rubStrana(obsah, cislo) {
+    return '<section class="page rub"><span class="tag screen-only">Rub strany ' + cislo + (obsah ? '' : ' · prázdná') + '</span>' +
+      (obsah ? '<div class="sheet"><div class="note">.</div>' + obsah + '</div>' : '') + '</section>';
+  }
+
+  function render() {
+    document.title = 'Vládní zmozněnec – Print and Play (' + ST.TONY[ST.ton] + ')';
+    var archy = [{ lic: titul() }, zakony(), { lic: placka('prez') }, { lic: placka('min') }]
+      .concat(karty(), [{ lic: opoziceTabule() }], ST.TABULE.map(function (tb) { return { lic: koaliceTabule(tb) }; }));
+    // v oboustranném režimu má každý list svůj rub (i prázdný), aby líc a rub zůstaly ve dvojicích
+    document.getElementById('root').innerHTML = archy.map(function (a, i) {
+      return a.lic + (rezim === 'ne' ? '' : rubStrana(a.rub, i + 1));
+    }).join('');
+    document.body.classList.toggle('flip-x', rezim === 'x');
+    document.body.classList.toggle('flip-y', rezim === 'y');
+  }
+  ST.toolbar('Print and Play', render);
+
+  // přepínač oboustranného tisku v toolbaru
+  var bar = document.querySelector('.toolbar');
+  var tisk = bar.querySelector('.print');
+  var skup = document.createElement('span');
+  skup.innerHTML = '<span class="sep">|</span> <span>Rub:</span> ' + Object.keys(REZIMY).map(function (k) {
+    return '<button type="button" data-rub="' + k + '" class="' + (k === rezim ? 'active' : '') + '">' + REZIMY[k] + '</button>';
+  }).join(' ') + ' ';
+  bar.insertBefore(skup, tisk);
+  skup.addEventListener('click', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-rub');
+    if (!k) return;
+    rezim = k;
+    try { localStorage.setItem('vladni-zmoznenec-rub', k); } catch (err) {}
+    var u = new URL(location.href); u.searchParams.set('rub', k); history.replaceState(null, '', u);
+    skup.querySelectorAll('[data-rub]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-rub') === k); });
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# dependencies & build output
+node_modules/
+dist/
+.cache/
+.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# local Claude settings (launch.json is shared)
+.claude/*
+!.claude/launch.json

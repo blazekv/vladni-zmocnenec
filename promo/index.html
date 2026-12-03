@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vládní zmozněnec – satirická společenská hra o české politice</title>
+  <meta name="description" content="Vládní zmozněnec je neoficiální, nekomerční satirická předělávka hry Secret Hitler. Odhalte skryté koaliční agenty dřív, než se Turek stane ministrem. Zdarma ke stažení, licence CC BY-NC-SA 4.0.">
+  <meta name="theme-color" content="#1b1b1b">
+  <meta property="og:title" content="Vládní zmozněnec">
+  <meta property="og:description" content="Dokážete najít a zastavit Turka? Satirická hra skrytých rolí pro 5–10 hráčů. Zdarma, Print &amp; Play.">
+  <meta property="og:image" content="./img/turek.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23f07c1b' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f07c1b'/%3E%3Cpath d='M8 28h18M38 28h18M32 38v20' stroke='%23f07c1b' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+
+<!-- ============ NAVIGACE ============ -->
+<header class="sticky top-0 z-30 border-b border-white/10 bg-ink/90 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3" aria-label="Hlavní navigace">
+    <a href="#top" class="font-head text-2xl font-bold uppercase leading-none tracking-wide">
+      Vládní <span class="text-koa">zmozněnec</span>
+    </a>
+    <button type="button" class="rounded border-2 border-paper px-3 py-1 font-head uppercase md:hidden" data-menu-toggle aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu" data-menu class="hidden w-full flex-col gap-1 pb-2 font-head uppercase tracking-wider md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:pb-0">
+      <li><a class="block py-1 hover:text-koa" href="#pribeh">Příběh</a></li>
+      <li><a class="block py-1 hover:text-koa" href="#jak-se-hraje">Jak se hraje</a></li>
+      <li><a class="block py-1 hover:text-koa" href="#postavy">Postavy</a></li>
+      <li><a class="block py-1 hover:text-koa" href="#stiznosti">Stížnosti</a></li>
+      <li><a class="block py-1 hover:text-koa" href="#licence">Licence</a></li>
+      <li><a class="mt-1 inline-block rounded bg-koa px-4 py-1 text-ink hover:bg-paper md:mt-0" href="#stahnout">Stáhnout zdarma</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="halftone relative overflow-hidden">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-[1.2fr_1fr] md:py-24">
+    <div>
+      <p class="font-head text-sm uppercase tracking-[.3em] text-koa underline underline-offset-4">Najděte ho dřív, než bude ministrem…</p>
+      <h1 class="mt-4 font-bold leading-[.85]">
+        <span class="block text-6xl sm:text-8xl">Vládní</span>
+        <span class="stamp block text-6xl text-koa sm:text-8xl">zmozněnec</span>
+      </h1>
+      <p class="mt-8 max-w-xl text-base leading-relaxed text-paper/90 sm:text-lg">
+        Jste čeští poslanci a snažíte se udržet křehkou opoziční většinu. Jenže mezi vámi sedí skrytí koaliční agenti – a&nbsp;jeden z&nbsp;hráčů je sám <strong class="text-koa">Turek</strong>. Stačí jedno špatné ANO a&nbsp;Mustang zaparkuje na nádvoří ministerstva.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#stahnout" class="btn bg-koa text-ink hover:bg-paper">Stáhnout Print &amp; Play</a>
+        <a href="#jak-se-hraje" class="btn border-2 border-paper hover:bg-paper hover:text-ink">Jak se hraje</a>
+      </div>
+      <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-paper/80" aria-label="Základní údaje">
+        <li>👥 5–10 hráčů</li>
+        <li>⏱ cca 45 minut</li>
+        <li>🖨 zdarma k vytištění</li>
+        <li>⚖ CC BY-NC-SA 4.0</li>
+      </ul>
+    </div>
+
+    <!-- tajná role: klikni a odhal -->
+    <div class="mx-auto w-full max-w-sm">
+      <button type="button" data-reveal aria-pressed="false" aria-label="Odhalit tajnou roli"
+        class="group block w-full -rotate-2 rounded-xl border-4 border-paper bg-ink p-4 text-left shadow-[12px_12px_0_var(--color-opo)] transition hover:rotate-0 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-koa">
+        <div data-front class="flex aspect-[5/6] flex-col items-center justify-center rounded-lg border-2 border-dashed border-paper/50 text-center">
+          <span class="font-head text-sm uppercase tracking-[.3em] text-paper/70">Tajná role</span>
+          <span class="font-head text-[9rem] font-bold leading-none text-koa">?</span>
+          <span class="font-head uppercase tracking-wider text-paper/80 group-hover:text-koa">Klikni a odhal</span>
+        </div>
+        <div data-back class="hidden">
+          <img src="./img/turek.png" alt="Karikatura Filipa Turka s volantem a oranžovým Mustangem" class="aspect-[6/5] w-full rounded-lg object-cover" width="600" height="500">
+          <div class="mt-3 flex items-baseline justify-between">
+            <span class="font-head text-3xl font-bold uppercase text-koa">Turek</span>
+            <span class="text-xs uppercase text-paper/70">Koalice</span>
+          </div>
+          <p class="mt-1 text-sm italic text-paper/80">„Klimatické cíle jsou horší než komunistické pětiletky. Mě ale klidně jmenujte na pět let.“</p>
+        </div>
+      </button>
+      <!-- Mustang -->
+      <svg class="drive mx-auto mt-8 w-40 text-koa" viewBox="0 0 120 50" fill="currentColor" aria-hidden="true"><path d="M6 34c0-6 4-9 10-10l18-3 14-11h34l18 12c8 1 14 4 14 10v6H6z"/><circle cx="28" cy="40" r="8" fill="#1b1b1b" stroke="currentColor" stroke-width="4"/><circle cx="92" cy="40" r="8" fill="#1b1b1b" stroke="currentColor" stroke-width="4"/><path d="M52 13h12v9H42zM68 13h12l9 9H68z" fill="#1b1b1b"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PŘÍBĚH ============ -->
+<section id="pribeh" class="bg-paper text-ink">
+  <div class="mx-auto max-w-4xl px-4 py-20">
+    <h2 class="section-title border-ink">Jak se to stalo</h2>
+    <ol class="mt-10 space-y-8 border-l-4 border-koa pl-6 sm:pl-10">
+      <li>
+        <p class="font-head text-xl uppercase text-koa-dark">Prosinec 2025</p>
+        <p class="mt-1 leading-relaxed">Andrej Babiš skládá svou třetí vládu s SPD a Motoristy sobě. Motoristé si řeknou o ministerstvo životního prostředí a jejich kandidát je jasný: <b>Filip Turek</b> – závodník, sběratel veteránů a muž, který Green Deal bere jako osobní urážku.</p>
+      </li>
+      <li>
+        <p class="font-head text-xl uppercase text-opo">Hrad říká ne</p>
+        <p class="mt-1 leading-relaxed">Prezident Petr Pavel si kandidáta pozve, pročte si jeho staré příspěvky na sociálních sítích a pronese jedno krátké slovo: <i>ne</i>. Turek dostane útěchou funkci s nejdelším názvem v republice: <b>vládní zmocněnec pro klimatickou politiku a Green Deal</b>.</p>
+      </li>
+      <li>
+        <p class="font-head text-xl uppercase text-koa-dark">Konec roku 2026</p>
+        <p class="mt-1 leading-relaxed">Kuloáry Sněmovny šumí: premiér chystá výměnu na ŽP. Opozice má křehkou většinu, jenže ne každý, kdo tleská cyklostezkám, to myslí upřímně. Mezi poslanci sedí skrytí koaliční agenti – a jeden z nich je sám <b>Turek</b>.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ DVA TÁBORY ============ -->
+<section aria-labelledby="tabory" class="mx-auto max-w-6xl px-4 py-20">
+  <h2 id="tabory" class="section-title border-paper">Dva tábory, jedno ministerstvo</h2>
+  <div class="mt-10 grid gap-6 md:grid-cols-2">
+    <article class="rounded-xl bg-opo p-6 sm:p-8">
+      <h3 class="text-3xl font-bold">Opozice</h3>
+      <p class="mt-1 text-sm uppercase tracking-wider text-opo-light">Většina u stolu · nevědí, kdo je kdo</p>
+      <ul class="mt-6 space-y-3 leading-relaxed">
+        <li>✔ Prosaďte <b>5 opozičních zákonů</b>, nebo</li>
+        <li>✔ zatáhněte Turka do <b>mediální kauzy</b>.</li>
+      </ul>
+      <p class="mt-6 rounded bg-opo-dark/60 p-3 text-sm italic">Opozice vyhrává. Turek zůstává zmocněncem. Navždy.</p>
+    </article>
+    <article class="rounded-xl border-4 border-koa bg-ink p-6 sm:p-8">
+      <h3 class="text-3xl font-bold text-koa">Koalice + Turek</h3>
+      <p class="mt-1 text-sm uppercase tracking-wider text-paper/70">Menšina · znají se navzájem</p>
+      <ul class="mt-6 space-y-3 leading-relaxed">
+        <li>✔ Prosaďte <b>6 koaličních zákonů</b>, nebo</li>
+        <li>✔ po 3. koaličním zákonu zvolte <b>Turka ministrem ŽP</b>.</li>
+      </ul>
+      <p class="mt-6 rounded bg-koa/15 p-3 text-sm italic">Koalice vyhrává. Turek stříhá pásku na nové benzínce v CHKO.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ JAK SE HRAJE ============ -->
+<section id="jak-se-hraje" class="border-y border-white/10 bg-white/[.03]">
+  <div class="mx-auto max-w-6xl px-4 py-20">
+    <h2 class="section-title border-koa">Jak se hraje</h2>
+    <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <li class="rounded-xl border border-white/15 p-6">
+        <span class="font-head text-5xl font-bold text-koa">01</span>
+        <h3 class="mt-2 text-2xl">Volby</h3>
+        <p class="mt-2 text-sm leading-relaxed text-paper/85">Prezident nominuje Ministra ŽP. Všichni naráz hlasují kartami <b>ANO</b> / <b>NE</b>. Tři neúspěšné vlády za sebou a lidé vyrážejí na Letnou.</p>
+      </li>
+      <li class="rounded-xl border border-white/15 p-6">
+        <span class="font-head text-5xl font-bold text-koa">02</span>
+        <h3 class="mt-2 text-2xl">Legislativa</h3>
+        <p class="mt-2 text-sm leading-relaxed text-paper/85">Prezident lízne 3 zákony, jeden tajně odhodí, ministr ze zbylých dvou jeden přijme. Kdo z nich lže o tom, co dostal?</p>
+      </li>
+      <li class="rounded-xl border border-white/15 p-6">
+        <span class="font-head text-5xl font-bold text-koa">03</span>
+        <h3 class="mt-2 text-2xl">Výkonná moc</h3>
+        <p class="mt-2 text-sm leading-relaxed text-paper/85">Koaliční zákony odemykají prezidentské pravomoci: prověrku NBÚ, únik z vládní porady i mediální kauzu.</p>
+      </li>
+      <li class="rounded-xl border border-white/15 p-6">
+        <span class="font-head text-5xl font-bold text-koa">04</span>
+        <h3 class="mt-2 text-2xl">Podezírání</h3>
+        <p class="mt-2 text-sm leading-relaxed text-paper/85">Ptejte se „proč?“. Projde koaliční zákon? Podezřelí jsou tři: Prezident, Ministr ŽP, nebo balíček.</p>
+      </li>
+    </ol>
+
+    <h3 class="mt-16 text-2xl">Prezidentské pravomoci</h3>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <li class="flex gap-3 rounded-lg bg-ink p-4 ring-1 ring-white/10 lg:flex-col">
+        <span class="ico size-10 shrink-0 text-koa"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" aria-hidden="true"><circle cx="26" cy="26" r="17"/><circle cx="26" cy="26" r="6" fill="currentColor" stroke="none"/><path d="M39 39l18 18" stroke-linecap="round"/></svg></span>
+        <div><p class="font-head uppercase">Prověrka NBÚ</p><p class="text-xs text-paper/75">Zjisti stranickou příslušnost hráče.</p></div>
+      </li>
+      <li class="flex gap-3 rounded-lg bg-ink p-4 ring-1 ring-white/10 lg:flex-col">
+        <span class="ico size-10 shrink-0 text-koa"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M6 30l26-12v28L6 34z"/><path d="M34 16l20-8v48l-20-8z"/><rect x="12" y="36" width="8" height="18" rx="2"/></svg></span>
+        <div><p class="font-head uppercase">Jmenování nástupce</p><p class="text-xs text-paper/75">Urči příštího kandidáta na Prezidenta.</p></div>
+      </li>
+      <li class="flex gap-3 rounded-lg bg-ink p-4 ring-1 ring-white/10 lg:flex-col">
+        <span class="ico size-10 shrink-0 text-koa"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><rect x="10" y="10" width="34" height="8" rx="2"/><rect x="14" y="22" width="34" height="8" rx="2"/><rect x="18" y="34" width="34" height="8" rx="2"/><path d="M30 46c0 6 4 10 4 10s4-4 4-10a4 4 0 0 0-8 0z"/></svg></span>
+        <div><p class="font-head uppercase">Únik z porady</p><p class="text-xs text-paper/75">Tajně si prohlédni 3 horní zákony.</p></div>
+      </li>
+      <li class="flex gap-3 rounded-lg bg-ink p-4 ring-1 ring-white/10 lg:flex-col">
+        <span class="ico size-10 shrink-0 text-koa"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><rect x="6" y="10" width="44" height="44" rx="3"/><path d="M50 20h8v28a6 6 0 0 1-6 6H44"/><rect x="13" y="17" width="30" height="10" fill="currentColor"/><path d="M13 34h30M13 41h30M13 48h18"/></svg></span>
+        <div><p class="font-head uppercase">Mediální kauza</p><p class="text-xs text-paper/75">Jeden hráč odstupuje ze hry.</p></div>
+      </li>
+      <li class="flex gap-3 rounded-lg bg-ink p-4 ring-1 ring-white/10 lg:flex-col">
+        <span class="ico size-10 shrink-0 text-koa"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M26 6h12v20c0 4 10 6 10 14H16c0-8 10-10 10-14z"/><rect x="10" y="42" width="44" height="8" rx="2"/><rect x="8" y="54" width="48" height="4"/></svg></span>
+        <div><p class="font-head uppercase">Prezidentské veto</p><p class="text-xs text-paper/75">Po 5. koaličním zákonu lze agendu vetovat.</p></div>
+      </li>
+    </ul>
+
+    <div class="mt-16 overflow-x-auto">
+      <table class="w-full min-w-[480px] text-center text-sm">
+        <caption class="mb-3 text-left font-head text-2xl uppercase">Rozdělení rolí</caption>
+        <thead><tr class="border-b-2 border-paper"><th class="py-2 text-left font-head uppercase">Hráčů</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+        <tbody>
+          <tr class="border-b border-dotted border-white/30 text-opo-light"><td class="py-2 text-left">Opozice</td><td>3</td><td>4</td><td>4</td><td>5</td><td>5</td><td>6</td></tr>
+          <tr class="text-koa"><td class="py-2 text-left">Koalice</td><td>1+T</td><td>1+T</td><td>2+T</td><td>2+T</td><td>3+T</td><td>3+T</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POSTAVY ============ -->
+<section id="postavy" class="mx-auto max-w-6xl px-4 py-20">
+  <h2 class="section-title border-paper">Obsazení</h2>
+  <p class="mt-4 max-w-2xl text-paper/80">Jednadvacet karikatur, jednadvacet smyšlených hlášek. Kdo z nich je ve skutečnosti na vaší straně, se dozvíte až u stolu.</p>
+
+  <h3 class="mt-10 text-xl text-opo-light">Opozice</h3>
+  <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <li class="flex gap-4 rounded-xl bg-opo p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-opo-dark font-head text-xl">MK</span><div><p class="font-head text-lg uppercase">Martin Kupka</p><p class="text-xs text-opo-light">předseda ODS</p><p class="mt-2 text-sm italic">„600 kilometrů dálnic do roku 2033. Ministerstvo pro Turka v tom plánu nebylo.“</p></div></li>
+    <li class="flex gap-4 rounded-xl bg-opo p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-opo-dark font-head text-xl">VR</span><div><p class="font-head text-lg uppercase">Vít Rakušan</p><p class="text-xs text-opo-light">předseda STAN</p><p class="mt-2 text-sm italic">„Dovolte mi lidem vysvětlit, v čem všem tahle vláda lže. Času mám dost – celou hru.“</p></div></li>
+    <li class="flex gap-4 rounded-xl bg-opo p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-opo-dark font-head text-xl">IB</span><div><p class="font-head text-lg uppercase">Ivan Bartoš</p><p class="text-xs text-opo-light">Piráti · expředseda</p><p class="mt-2 text-sm italic">„Turka zastavíme digitálně. Systém je průchozí, jen ho ještě spustit.“</p></div></li>
+    <li class="flex gap-4 rounded-xl bg-opo p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-opo-dark font-head text-xl">PF</span><div><p class="font-head text-lg uppercase">Petr Fiala</p><p class="text-xs text-opo-light">ODS · expremiér</p><p class="mt-2 text-sm italic">„Jsem teď svobodnější. Některé věci bych si jako premiér nedovolil. Třeba vás všechny podezírat.“</p></div></li>
+    <li class="flex gap-4 rounded-xl bg-opo p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-opo-dark font-head text-xl">MPA</span><div><p class="font-head text-lg uppercase">Markéta Pekarová Adamová</p><p class="text-xs text-opo-light">TOP 09 · exšéfka Sněmovny</p><p class="mt-2 text-sm italic">„Z KPMG jsem si odskočila jen na jedno hlasování. Vyúčtuju ho po hodinách.“</p></div></li>
+    <li class="flex gap-4 rounded-xl bg-opo p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-opo-dark font-head text-xl">PP</span><div><p class="font-head text-lg uppercase">Petr Pavel</p><p class="text-xs text-opo-light">nestraník · prezident</p><p class="mt-2 text-sm italic">„Nejde o trest, ale o preventivní nástroj obranyschopné demokracie. Zkráceně: ne.“</p></div></li>
+    <li class="flex gap-4 rounded-xl bg-opo p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-opo-dark font-head text-xl">MB</span><div><p class="font-head text-lg uppercase">Marek Benda</p><p class="text-xs text-opo-light">ODS · předseda klubu</p><p class="mt-2 text-sm italic">„Koalice se chová jako barbaři. Sedím tu od roku 1990, barbarů jsem přežil několik.“</p></div></li>
+    <li class="flex gap-4 rounded-xl bg-opo p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-opo-dark font-head text-xl">JS</span><div><p class="font-head text-lg uppercase">Jan Skopeček</p><p class="text-xs text-opo-light">ODS · místopředseda Sněmovny</p><p class="mt-2 text-sm italic">„Vláda rozvolnila rozpočtová pravidla. Pravidla téhle hry rozvolnit nedovolím. Ani o kartu.“</p></div></li>
+    <li class="flex gap-4 rounded-xl bg-opo p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-opo-dark font-head text-xl">ZH</span><div><p class="font-head text-lg uppercase">Zdeněk Hřib</p><p class="text-xs text-opo-light">předseda Pirátů</p><p class="mt-2 text-sm italic">„Rozkopli jsme dveře do Sněmovny. Ty na ministerstvo životního prostředí Turkovi zamkneme.“</p></div></li>
+    <li class="flex gap-4 rounded-xl bg-opo p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-opo-dark font-head text-xl">OR</span><div><p class="font-head text-lg uppercase">Olga Richterová</p><p class="text-xs text-opo-light">Piráti · předsedkyně klubu</p><p class="mt-2 text-sm italic">„Podávám pozměňovací návrh: u slova ‚ministr‘ škrtnout ‚Turek‘. Odůvodnění má dvanáct stran.“</p></div></li>
+    <li class="flex gap-4 rounded-xl bg-opo p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-opo-dark font-head text-xl">MOH</span><div><p class="font-head text-lg uppercase">Matěj Ondřej Havel</p><p class="text-xs text-opo-light">předseda TOP 09</p><p class="mt-2 text-sm italic">„Země nás potřebuje, musíme být svěží a vitální. Tři procenta v průzkumech jsou jen rozcvička.“</p></div></li>
+    <li class="flex gap-4 rounded-xl bg-opo p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-opo-dark font-head text-xl">MJ</span><div><p class="font-head text-lg uppercase">Marian Jurečka</p><p class="text-xs text-opo-light">KDU-ČSL · exministr práce</p><p class="mt-2 text-sm italic">„Putinovi musíme dát přes držku. Turkovi zatím stačí důrazně nesouhlasné stanovisko lidovců.“</p></div></li>
+    <li class="flex gap-4 rounded-xl bg-opo p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-opo-dark font-head text-xl">MV</span><div><p class="font-head text-lg uppercase">Marek Výborný</p><p class="text-xs text-opo-light">KDU-ČSL · expředseda</p><p class="mt-2 text-sm italic">„V dubnu jsem předal stranu a mám konečně čas. Celý ho věnuju podezírání lidí vedle sebe.“</p></div></li>
+  </ul>
+
+  <h3 class="mt-12 text-xl text-koa">Koalice</h3>
+  <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <li class="flex gap-4 rounded-xl border-2 border-koa/60 p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-koa font-head text-xl text-ink">PM</span><div><p class="font-head text-lg uppercase">Petr Macinka</p><p class="text-xs text-paper/70">Motoristé · ministr zahraničí</p><p class="mt-2 text-sm italic">„Hodnotu člověka určuje trh a poptávka. Po opozici je momentálně poptávka nulová.“</p></div></li>
+    <li class="flex gap-4 rounded-xl border-2 border-koa/60 p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-koa font-head text-xl text-ink">TO</span><div><p class="font-head text-lg uppercase">Tomio Okamura</p><p class="text-xs text-paper/70">SPD · předseda Sněmovny</p><p class="mt-2 text-sm italic">„Jako předseda chci přispět k lepší atmosféře ve Sněmovně. Proto o mém odvolání hlasovat nebudeme.“</p></div></li>
+    <li class="flex gap-4 rounded-xl border-2 border-koa/60 p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-koa font-head text-xl text-ink">KH</span><div><p class="font-head text-lg uppercase">Karel Havlíček</p><p class="text-xs text-paper/70">ANO · vicepremiér</p><p class="mt-2 text-sm italic">„Země pro budoucnost 2.0, kapitola sedm: Turek ministrem. Je to v koncepci.“</p></div></li>
+    <li class="flex gap-4 rounded-xl border-2 border-koa/60 p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-koa font-head text-xl text-ink">AB</span><div><p class="font-head text-lg uppercase">Andrej Babiš</p><p class="text-xs text-paper/70">předseda ANO · premiér</p><p class="mt-2 text-sm italic">„Turek by měl dostat šanci. Opozice ji měla čtyři roky a vidíte, jak to dopadlo.“</p></div></li>
+    <li class="flex gap-4 rounded-xl border-2 border-koa/60 p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-koa font-head text-xl text-ink">AS</span><div><p class="font-head text-lg uppercase">Alena Schillerová</p><p class="text-xs text-paper/70">ANO · ministryně financí</p><p class="mt-2 text-sm italic">„Z deficitu radost nemám. Plat ministra Turka je ale v rozpočtu nakrytý, to garantuju.“</p></div></li>
+    <li class="flex gap-4 rounded-xl border-2 border-koa/60 p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-koa font-head text-xl text-ink">PN</span><div><p class="font-head text-lg uppercase">Patrik Nacher</p><p class="text-xs text-paper/70">ANO · místopředseda Sněmovny</p><p class="mt-2 text-sm italic">„Jako ochránce spotřebitelů upozorňuji: tahle hra nemá skryté poplatky. Jen skryté koaličníky.“</p></div></li>
+    <li class="flex gap-4 rounded-xl border-2 border-koa/60 p-5"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-koa font-head text-xl text-ink">TM</span><div><p class="font-head text-lg uppercase">Taťána Malá</p><p class="text-xs text-paper/70">ANO · předsedkyně klubu</p><p class="mt-2 text-sm italic">„Musíme najít někoho, kdo Pavla porazí. Zatím hledám aspoň někoho, kdo ho přemluví.“</p></div></li>
+  </ul>
+  <p class="mt-6 text-xs text-paper/60">Všechny postavy jsou satirické karikatury veřejně činných osob. Hlášky jsou smyšlené a nejde o skutečné citace.</p>
+</section>
+
+<!-- ============ ZÁKONY ============ -->
+<section aria-labelledby="zakony" class="bg-paper text-ink">
+  <div class="mx-auto max-w-6xl px-4 py-20">
+    <h2 id="zakony" class="section-title border-ink">Na stole leží</h2>
+    <p class="mt-4 max-w-2xl">6 opozičních a 11 koaličních zákonů. Balíček hraje proti vám – nebo to aspoň všichni tvrdí.</p>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="rounded-lg border-l-8 border-opo bg-opo-light p-5"><p class="font-head text-lg uppercase text-opo-dark">Přijetí eura</p><p class="mt-2 text-sm">Konečně stejné ceny jako v Rakousku. Bohužel i ty ceny.</p></article>
+      <article class="rounded-lg border-l-8 border-koa bg-koa-light p-5"><p class="font-head text-lg uppercase text-koa-dark">150 km/h na dálnicích</p><p class="mt-2 text-sm">Až po odborném posouzení bezpečnosti. Odborník: Filip Turek.</p></article>
+      <article class="rounded-lg border-l-8 border-opo bg-opo-light p-5"><p class="font-head text-lg uppercase text-opo-dark">Bezzásahová Šumava</p><p class="mt-2 text-sm">Kůrovec dostane vlastní zónu klidu. Zmocněnec taky – padesát kilometrů od parku.</p></article>
+      <article class="rounded-lg border-l-8 border-koa bg-koa-light p-5"><p class="font-head text-lg uppercase text-koa-dark">Vystoupení z Green Dealu</p><p class="mt-2 text-sm">Zmocněnec pro Green Deal navrhuje zrušit Green Deal. Konečně efektivní úřad.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STÁHNOUT ============ -->
+<section id="stahnout" class="halftone">
+  <div class="mx-auto max-w-4xl px-4 py-20 text-center">
+    <h2 class="font-head text-5xl font-bold uppercase sm:text-6xl">Vytiskněte si <span class="text-koa">Turka</span></h2>
+    <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-paper/85">Hra je zdarma. Stačí tiskárna, nůžky a 5–10 lidí, kterým nevěříte. Obě verze mají přepínač tónu: <b>Satira</b> pro rodinnou večeři, <b>Hospodská</b> pro všechno ostatní.</p>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      <a href="./hra/print-and-play.html" class="rounded-xl bg-koa p-6 text-left text-ink transition hover:-translate-y-1 hover:bg-paper">
+        <span class="block font-head text-3xl font-bold uppercase">Print &amp; Play</span>
+        <span class="mt-1 block text-sm">Karty, tabule a placky · A4 na šířku, barevně · volitelně s rubem karet pro oboustranný tisk</span>
+      </a>
+      <a href="./hra/pravidla.html" class="rounded-xl bg-opo p-6 text-left transition hover:-translate-y-1 hover:bg-opo-dark">
+        <span class="block font-head text-3xl font-bold uppercase">Pravidla</span>
+        <span class="mt-1 block text-sm text-opo-light">Kompletní pravidla · A4 na výšku, 2 sloupce</span>
+      </a>
+    </div>
+    <p class="mt-6 text-xs text-paper/60">Tip pro tisk: měřítko 100 %, okraje „žádné“, zapnutá grafika na pozadí.</p>
+  </div>
+</section>
+
+<!-- ============ STÍŽNOSTI (varianta FAQ z originálu) ============ -->
+<section id="stiznosti" class="border-t border-white/10">
+  <div class="mx-auto max-w-6xl px-4 py-20">
+    <p class="font-head text-sm uppercase tracking-[.3em] text-koa">Časté dotazy</p>
+    <h2 class="mt-3 max-w-3xl font-head text-3xl font-bold uppercase leading-tight sm:text-4xl">
+      Nemyslím si, že je na téhle vládě něco vtipného nebo cool. Komu si můžu stěžovat?
+    </h2>
+
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-end">
+      <label class="flex-1">
+        <span class="mb-1 block text-xs uppercase tracking-wider text-paper/70">Hledat jméno nebo kraj</span>
+        <input data-mp-search type="search" placeholder="např. Turek, Praha…" autocomplete="off"
+          class="w-full rounded-md border-2 border-white/20 bg-ink px-4 py-2 text-paper placeholder:text-paper/40 focus:border-koa focus:outline-none">
+      </label>
+      <label>
+        <span class="mb-1 block text-xs uppercase tracking-wider text-paper/70">Poslanecký klub</span>
+        <select data-mp-club class="w-full rounded-md border-2 border-white/20 bg-ink px-4 py-2 text-paper focus:border-koa focus:outline-none sm:w-56">
+          <option value="">Všechny kluby</option>
+        </select>
+      </label>
+    </div>
+    <p data-mp-count class="mt-4 text-sm text-paper/70" aria-live="polite"></p>
+
+    <ul data-mp-list class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <li class="text-sm text-paper/70">Seznam poslanců najdete na <a class="underline" href="https://www.psp.cz/sqw/fsnem.sqw?zvo=1">psp.cz</a>.</li>
+    </ul>
+    <div class="mt-8 text-center">
+      <button type="button" data-mp-more class="btn hidden border-2 border-paper hover:bg-paper hover:text-ink">Načíst další</button>
+    </div>
+
+    <p class="mt-8 text-xs leading-relaxed text-paper/60">
+      Zdroj: <a class="underline hover:text-koa" href="https://www.psp.cz/sqw/hp.sqw?k=1300" rel="noopener">otevřená data Poslanecké sněmovny PČR</a>
+      a kontaktní údaje z profilů poslanců na psp.cz, stav k <span data-mp-date></span>.
+      Pište slušně – na druhé straně sedí člověk (a jeho asistent).
+    </p>
+  </div>
+</section>
+
+<!-- ============ LICENCE ============ -->
+<section id="licence" class="border-t-4 border-koa bg-paper text-ink">
+  <div class="mx-auto max-w-4xl px-4 py-20">
+    <h2 class="section-title border-ink">Licence a původ hry</h2>
+
+    <div class="mt-8 rounded-xl border-2 border-ink p-6">
+      <p class="leading-relaxed">
+        <b>Vládní zmozněnec</b> je neoficiální, nekomerční předělávka (fan remake) hry
+        <a class="font-semibold text-opo underline" href="https://www.secrethitler.com" rel="noopener">Secret Hitler</a>,
+        kterou vytvořili <b>Mike Boxleiter, Tommy Maranges a Mac Schubert</b>.
+        Původní hra je šířena pod licencí
+        <a class="font-semibold text-opo underline" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener">Creative Commons Uveďte původ-Neužívejte komerčně-Zachovejte licenci 4.0 Mezinárodní (CC BY-NC-SA 4.0)</a>.
+        Stejnou licencí šíříme i Vládního zmozněnce a tuto stránku.
+      </p>
+      <p class="mt-4 text-sm text-ink/70">Tento projekt není spojen s autory originální hry, není jimi schválen ani podporován.</p>
+    </div>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-3">
+      <div class="rounded-lg bg-ink p-5 text-paper"><p class="font-head text-xl uppercase text-koa">BY · Uveďte původ</p><p class="mt-2 text-sm">Autory originálu uvádíme výše, včetně odkazu a popisu změn.</p></div>
+      <div class="rounded-lg bg-ink p-5 text-paper"><p class="font-head text-xl uppercase text-koa">NC · Nekomerčně</p><p class="mt-2 text-sm">Hra je zdarma. Neprodáváme ji a nevyděláváme na ní.</p></div>
+      <div class="rounded-lg bg-ink p-5 text-paper"><p class="font-head text-xl uppercase text-koa">SA · Stejná licence</p><p class="mt-2 text-sm">Úpravy Vládního zmozněnce musíte šířit opět pod CC BY-NC-SA 4.0.</p></div>
+    </div>
+
+    <details class="mt-8 rounded-lg border border-ink/20 p-5 open:bg-white">
+      <summary class="cursor-pointer font-head text-xl uppercase">Co jsme oproti originálu změnili</summary>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+        <li>Nové téma: česká politika 2025–2026, nový příběh, texty a grafika.</li>
+        <li>Týmy: Liberálové → <b>Opozice</b>, Fašisté → <b>Koalice</b>, Hitler → <b>Turek</b>.</li>
+        <li>Funkce: President → <b>Prezident</b>, Chancellor → <b>Ministr ŽP</b>; hlasování Ja/Nein → <b>ANO/NE</b>.</li>
+        <li>Pravomoci: Investigate → <b>Bezpečnostní prověrka NBÚ</b>, Special Election → <b>Prezident jmenuje nástupce</b>, Policy Peek → <b>Únik z vládní porady</b>, Execution → <b>Mediální kauza</b>, Veto → <b>Prezidentské veto</b>.</li>
+        <li>Election Tracker → <b>Vládní krize / Demonstrace na Letné</b>.</li>
+        <li>Herní mechaniky zůstaly beze změny.</li>
+      </ul>
+    </details>
+
+    <p class="mt-8 text-sm leading-relaxed text-ink/75">Všechny postavy jsou satirické karikatury veřejně činných osob; jejich hlášky jsou smyšlené a nejde o skutečné citace. Portrét na této stránce je karikatura vytvořená pro hru. Děkujeme autorům originálu za skvělou hru a všem politikům za nekonečnou inspiraci.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-white/10">
+  <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-xs text-paper/70 sm:flex-row sm:items-center sm:justify-between">
+    <p>
+      © <span id="year">2026</span> Vládní zmozněnec · neoficiální satirická předělávka hry
+      <a class="underline hover:text-koa" href="https://www.secrethitler.com" rel="noopener">Secret Hitler</a>
+      (Mike Boxleiter, Tommy Maranges, Mac Schubert)
+    </p>
+    <p>
+      <a class="underline hover:text-koa" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener">CC BY-NC-SA 4.0</a> · nekomerční parodie
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

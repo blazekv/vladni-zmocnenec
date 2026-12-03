@@ -1,1 +1,92 @@
-# secret-turek
+# Vládní zmozněnec
+
+Satirická společenská hra skrytých rolí o české politice pro **5–10 hráčů**, zdarma ke stažení jako Print & Play.
+
+Hráči jsou čeští poslanci a snaží se udržet křehkou opoziční většinu. Mezi nimi ale sedí skrytí koaliční
+agenti a jeden z hráčů je sám **Turek**. Stačí jedno špatné ANO a Mustang zaparkuje na nádvoří ministerstva.
+
+Jde o neoficiální, nekomerční předělávku (fan remake) hry [Secret Hitler](https://www.secrethitler.com),
+kterou vytvořili Mike Boxleiter, Tommy Maranges a Mac Schubert.
+
+## Co je v repozitáři
+
+```
+game/                     herní stránky: čisté HTML, žádný build
+  index.html              rozcestník s volbou tónu
+  pravidla.html           pravidla (A4 na výšku, 2 sloupce)
+  print-and-play.html     karty a hrací desky k tisku (A4 na šířku, volitelně s rubem)
+  texty.js                všechny texty hry v obou tónech
+  styles.css              společné styly
+  img/portrety/           portréty na karty tajných rolí (viz README.txt)
+promo/                    propagační web (Vite + Tailwind CSS v4, pnpm)
+docs/
+  PROMPTY-KARIKATURY.md   prompty a referenční fotky pro generování karikatur
+```
+
+### Dva tóny
+
+Všechny texty existují ve dvou variantách: **Satira** a **Hospodská**. Tón se volí na rozcestníku nebo
+parametrem `?ton=satira` / `?ton=hospodska` a prohlížeč si ho zapamatuje. Nové texty patří do
+`game/texty.js` jako objekt `{ satira: '…', hospodska: '…' }`.
+
+## Hraní a tisk
+
+1. Otevřete `game/index.html` v prohlížeči (stačí přímo ze souboru, server není potřeba).
+2. Zvolte tón a otevřete **Pravidla** nebo **Print & Play**.
+3. Klikněte na „Tisk / PDF“. V tiskovém dialogu nastavte:
+   - měřítko 100 %,
+   - okraje „žádné“,
+   - zapnutou grafiku na pozadí.
+4. Pro oboustranný tisk zvolte v Print & Play rub a hranu otáčení. Rubové strany se zrcadlí tak,
+   aby každý rub padl za svou kartu.
+
+Portréty na kartách rolí se načítají z `game/img/portrety/<id>.png`. Když obrázek chybí, karta
+zobrazí prázdný rámeček se jménem. Seznam souborů je v `game/img/portrety/README.txt` a prompty
+pro jejich vygenerování v `docs/PROMPTY-KARIKATURY.md`.
+
+## Promo web
+
+```sh
+cd promo
+pnpm install
+pnpm dev       # http://localhost:5174, herní stránky pod /hra/
+pnpm build     # samostatně nasaditelný dist/, herní stránky se zkopírují do dist/hra/
+pnpm preview
+```
+
+Podrobnosti, včetně aktualizace seznamu poslanců z otevřených dat PSP ČR, jsou v
+[promo/README.md](promo/README.md).
+
+## Co se oproti originálu změnilo
+
+- Nové téma: česká politika 2025–2026, nový příběh, texty a grafika.
+- Týmy: Liberálové → Opozice, Fašisté → Koalice, Hitler → Turek.
+- Funkce: President → Prezident, Chancellor → Ministr ŽP. Hlasování Ja/Nein → ANO/NE.
+- Pravomoci:
+  - Investigate → Bezpečnostní prověrka NBÚ
+  - Special Election → Prezident jmenuje nástupce
+  - Policy Peek → Únik z vládní porady
+  - Execution → Mediální kauza
+  - Veto → Prezidentské veto
+- Election Tracker → Vládní krize / Demonstrace na Letné.
+- Herní mechaniky zůstaly beze změny.
+
+## Upozornění
+
+Všechny postavy jsou satirické karikatury veřejně činných osob. Jejich hlášky jsou smyšlené a nejde
+o skutečné citace. Projekt není spojen s autory originální hry, není jimi schválen ani podporován.
+
+Pozor na autorská práva fotek: na karty používejte vlastní kresby, AI karikatury nebo fotky
+s volnou licencí (s uvedením autora). Oficiální portréty z psp.cz netiskněte.
+
+## Licence
+
+Původní hra Secret Hitler je šířena pod licencí
+[Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), a proto je pod
+stejnou licencí šířen i Vládní zmozněnec, včetně promo webu. Plné znění je v souboru [LICENSE](LICENSE).
+
+Hru můžete sdílet a upravovat, pokud:
+
+- **uvedete autory** originálu i této předělávky a odkaz na licenci,
+- ji **nebudete používat komerčně** (žádný prodej),
+- své úpravy **budete šířit pod stejnou licencí**.

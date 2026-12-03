@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-opo: #1f5fa8;
+  --color-opo-dark: #123c6e;
+  --color-opo-light: #dbe8f7;
+  --color-koa: #f07c1b;
+  --color-koa-dark: #b9520a;
+  --color-koa-light: #fde6d1;
+  --color-ink: #1b1b1b;
+  --color-paper: #fbf8f1;
+  --font-head: "Oswald", "Arial Narrow", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { @apply bg-ink text-paper font-mono antialiased; }
+  h1, h2, h3 { @apply font-head uppercase; }
+  ::selection { @apply bg-koa text-ink; }
+}
+
+@layer components {
+  .section-title {
+    @apply font-head font-bold uppercase text-4xl sm:text-5xl leading-none tracking-wide inline-block border-b-4 pb-2;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-md px-6 py-3 font-head text-lg uppercase tracking-wider transition
+      focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper;
+  }
+  .ico svg { @apply w-full h-full block; }
+}
+
+/* jemný rastr jako na propagandistickém plakátu */
+.halftone {
+  background-image: radial-gradient(rgb(255 255 255 / .06) 1px, transparent 1.2px);
+  background-size: 6px 6px;
+}
+.stamp { text-shadow: 6px 6px 0 var(--color-opo); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .drive { animation: drive 6s ease-in-out infinite; }
+  @keyframes drive { 0%,100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+}
