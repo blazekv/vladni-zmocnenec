@@ -63,16 +63,25 @@
   }
   /* role */
   .role.opozice .in { background: var(--opo); color: #fff; }
-  .role.koalice .in, .role.turek .in { background: var(--black); color: #fff; }
+  .role.koalice .in { background: var(--black); color: #fff; }
   .role .kicker { font-family: var(--head); font-size: 3mm; letter-spacing: .2em; opacity: .85; }
   .role .label { font-family: var(--head); font-weight: 700; font-size: 10mm; line-height: 1; text-transform: uppercase; margin: .5mm 0 2mm; }
-  .role.koalice .label, .role.turek .label { color: var(--koa); }
-  .role.turek .label { font-size: 13mm; }
+  .role.koalice .label { color: var(--koa); }
   .role .slot { width: 46mm; height: 38mm; color: #fff; }
   .role .jmeno { font-family: var(--head); font-weight: 600; font-size: 4.4mm; margin-top: 2mm; line-height: 1.05; }
   .role .strana { font-size: 2.6mm; letter-spacing: .08em; text-transform: uppercase; opacity: .85; margin-top: .6mm; }
   .role .hlaska { font-size: 2.3mm; line-height: 1.3; font-style: italic; margin-top: auto; }
-  .role.turek .in { box-shadow: inset 0 0 0 1.2mm var(--koa); }
+  /* Turek: obrácené barvy (oranžová karta, černý text) a závodní šachovnicový rámeček */
+  .role.turek .in {
+    color: var(--black); padding: 1.5mm;
+    border: 3mm solid transparent;
+    background:
+      linear-gradient(var(--koa), var(--koa)) padding-box,
+      repeating-conic-gradient(var(--black) 0 25%, #fff 0 50%) 0 0 / 3mm 3mm border-box;
+  }
+  .role.turek .label { color: var(--black); font-size: 13mm; text-shadow: .6mm .6mm 0 #fff; }
+  .role.turek .kicker, .role.turek .strana { opacity: 1; }
+  .role.turek .slot { color: var(--black); }
 
   /* členství */
   .clen .in { background: var(--paper); border: .8mm solid currentColor; }

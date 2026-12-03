@@ -2,8 +2,8 @@
 
 Satirická společenská hra skrytých rolí o české politice pro **5–10 hráčů**, zdarma ke stažení jako Print & Play.
 
-Hráči jsou čeští poslanci a snaží se udržet křehkou opoziční většinu. Mezi nimi ale sedí skrytí koaliční
-agenti a jeden z hráčů je sám **Turek**. Stačí jedno špatné ANO a Mustang zaparkuje na nádvoří ministerstva.
+Ve Sněmovně se rozhoduje, kdo usedne na ministerstvo životního prostředí. Opozice chce Turka zastavit,
+koalice ho tam chce dostat – jenže nikdo neví, kdo hraje za koho. A jeden z hráčů je sám **Turek**. Stačí jedno špatné ANO a Mustang zaparkuje na nádvoří ministerstva.
 
 Jde o neoficiální, nekomerční předělávku (fan remake) hry [Secret Hitler](https://www.secrethitler.com),
 kterou vytvořili Mike Boxleiter, Tommy Maranges a Mac Schubert.

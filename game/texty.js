@@ -197,14 +197,14 @@
       '<b>Prosinec 2025.</b> Andrej Babiš skládá svou třetí vládu s SPD a Motoristy sobě. Motoristé si řeknou o ministerstvo životního prostředí a jejich kandidát je jasný: <b>Filip Turek</b> – závodník, sběratel veteránů a muž, který Green Deal bere jako osobní urážku.',
       'Prezident Petr Pavel si kandidáta pozve, pročte si jeho staré příspěvky na sociálních sítích a pronese jedno krátké slovo: <i>ne</i>. Ministerstvo dočasně vede Petr Macinka a v únoru 2026 se ministrem stává Igor Červený.',
       'Turek dostane útěchou funkci s nejdelším názvem v republice: <b>vládní zmocněnec pro klimatickou politiku a Green Deal</b>. Sedí na ministerstvu, jezdí místo ministra do Bruselu, jen ta cedulka na dveřích pořád chybí.',
-      '<b>Konec roku 2026.</b> Kuloáry Sněmovny šumí: premiér chystá výměnu na ŽP. Opozice má ve hře křehkou většinu, jenže ne každý, kdo tleská cyklostezkám, to myslí upřímně. Mezi poslanci sedí skrytí koaliční agenti – a jeden z nich je sám <b>Turek</b>.',
+      '<b>Konec roku 2026.</b> Kuloáry Sněmovny šumí: premiér chystá výměnu na ŽP. Opozice chce Turka zastavit, koalice ho tam chce dostat – jenže nikdo neví, kdo hraje za koho. Ne každý, kdo tleská cyklostezkám, to myslí upřímně, a jeden z poslanců je sám <b>Turek</b>.',
       'Stačí, aby ho ve správnou chvíli někdo navrhl a Prezident jmenoval. Mustang už čeká na nádvoří ministerstva.'
     ],
     hospodska: [
       '<b>Prosinec 2025.</b> Babiš slepí vládu s Okamurou a Motoristama. Motoristé si řeknou o ministerstvo životního prostředí – logicky, kdo jinej by měl chránit přírodu než chlap s V8. Kandidát: <b>Filip Turek</b>.',
       'Pavel si ho zavolá na Hrad, projede jeho staré příspěvky, chvíli kouká do stropu a řekne: <i>ani omylem</i>. Ministerstvo zatím hlídá Macinka a v únoru tam nakonec sedne Igor Červený.',
       'Turek dostane cenu útěchy: <b>vládní zmocněnec pro klimatickou politiku a Green Deal</b>. Jinými slovy – udělali kozla zahradníkem. Do Bruselu jezdí místo ministra, kancelář má, jenom podpis od Pavla pořád nic.',
-      '<b>Konec roku 2026.</b> Ve sněmovním bufetu se šušká, že se na ŽP bude měnit. Opozice drží většinu, ale půlka těch, co se fotí s kolem, by nejradši jezdila dieselem. Mezi vámi sedí koaliční krtci – a jeden z nich je sám <b>Turek</b>.',
+      '<b>Konec roku 2026.</b> Ve sněmovním bufetu se šušká, že se na ŽP bude měnit. Opozice chce Turka zastavit, koalice ho tam chce dostrkat – jenže nikdo neví, kdo kope za koho. Půlka těch, co se fotí s kolem, by nejradši jezdila dieselem, a jeden z vás je sám <b>Turek</b>.',
       'Stačí jeden blbě zvolenej Prezident, jeden podpis a Turek si v kanceláři ministra pověsí na zeď volant. Tak bacha, komu dáváte ANO.'
     ]
   };
@@ -213,12 +213,12 @@
   var PRAVIDLA = {
     podtitul: 'Najděte ho dřív, než bude ministrem…',
     uvodHry: {
-      satira: 'Ve hře Vládní zmozněnec jsou hráči čeští poslanci, kteří se snaží udržet křehkou opoziční většinu a zastavit Turkovo tažení na ministerstvo. Pozor ale – mezi vámi jsou skrytí koaliční agenti a jeden z hráčů je sám Turek.',
-      hospodska: 'Ve hře Vládní zmozněnec jste poslanci, co se snaží udržet opoziční většinu pohromadě a nepustit Turka na ministerstvo. Jenže mezi vámi sedí koaliční podrazáci a jeden z vás je sám Turek. Nikomu nevěřte, hlavně ne tomu, kdo vám nabízí odvoz.'
+      satira: 'Ve hře Vládní zmozněnec jste čeští poslanci a ve Sněmovně se rozhoduje, kdo usedne na ministerstvo životního prostředí. Opozice chce Turka zastavit, koalice ho tam chce dostat – jenže nikdo neví, kdo hraje za koho. A jeden z vás je sám Turek.',
+      hospodska: 'Ve hře Vládní zmozněnec jste poslanci a jde se rozhodnout, kdo dostane ministerstvo životního prostředí. Opozice chce Turka zastavit, koalice ho tam chce dostrkat – jenže nikdo neví, kdo kope za koho. A jeden z vás je sám Turek. Nikomu nevěřte, hlavně ne tomu, kdo vám nabízí odvoz.'
     },
     tipy: {
       satira: [
-        '<b>Všichni tvrdí, že jsou Opozice.</b> Opozice má v hlasování většinu a snadno odstaví každého, kdo se přizná ke Koalici. Koaličníkovi se přiznání nevyplácí. Opoziční hráči by naopak měli většinou mluvit pravdu – skládají hádanku a lhaní jim jen škodí.',
+        '<b>Všichni tvrdí, že jsou Opozice.</b> Opozice je u stolu v přesile a v hlasování snadno odstaví každého, kdo se přizná ke Koalici. Koaličníkovi se přiznání nevyplácí. Opoziční hráči by naopak měli většinou mluvit pravdu – skládají hádanku a lhaní jim jen škodí.',
         '<b>Hraješ poprvé za Turka?</b> Buď co nejvíc opoziční. Prosazuj opoziční zákony, hlasuj pro opoziční vlády, chval cyklostezky, objímej stromy. Spolehni se, že tvoji spojenci prosadí koaliční zákony za tebe. Koalice nevyhrává otevřeným padoušstvím, ale trpělivou manipulací.',
         '<b>Opozici pomáhá zpomalit hru</b> a probrat všechny dostupné informace. Koalici pomáhá spěch, zmatek a „rychle hlasujme, ať stihneme oběd“.',
         '<b>Koalice nejčastěji vyhrává jmenováním Turka, ne šesti zákony!</b> Turkovo jmenování není vedlejší cesta k vítězství – je to jádro koaliční strategie. Turek by měl hrát jako ukázkový ekolog, vyhýbat se lžím a hádkám. Až přijde čas, potřebuje důvěru Opozice.',
