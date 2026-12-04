@@ -1,8 +1,8 @@
-# Vládní zmozněnec – prompt for the title illustration
+# Vládní zmocněnec – prompt for the title illustration
 
 One wide illustration under the game title, replacing the orange Mustang. The current one shows Turek's crash with the hospital car in Prague (13 July 2026). More ideas are under **Other variants** at the end.
 
-**Where it appears:** game home page (`game/index.html`), rules cover (`game/pravidla.html`) and Print & Play title page (`game/print-and-play.html`, printed about 150 mm wide on a near-black page).
+**Where it appears:** promo page (`promo/index.html`), rules cover (`game/pravidla.html`) and Print & Play title page (`game/print-and-play.html`, printed about 150 mm wide on a near-black page).
 
 **Output:** save the result as `ikony-originaly/titul/hlavni.png` (whichever variant you pick), wide 2:1, on a pure white background, then run `scripts/ikony.ps1`. It cuts away the white background, adds a white sticker border and writes `game/img/titul/hlavni.png` (1600×800, transparent). Until that file exists, all three pages keep showing the old Mustang.
 

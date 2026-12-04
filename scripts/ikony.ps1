@@ -6,7 +6,7 @@
 #   ikony-originaly/tabule/*.png -> game/img/tabule/  pruhledne pozadi
 #       (tabule jsou tmave, proto se bile pozadi kolem samolepky odstrani)
 #       mustang.png a kolo.png jsou siroke 2:1 -> 1200x600, ostatni 600x600
-#   ikony-originaly/titul/*.png  -> game/img/titul/   pruhledne pozadi, siroke 2:1 -> 1600x800
+#   ikony-originaly/titul/*.png  -> game/img/titul/*.webp  sirka 1600 px, pruhledne pozadi zustava
 #       (obrazek pod nazvem hry na titulnich stranach)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -45,7 +45,8 @@ $src = Join-Path $root 'ikony-originaly/titul'
 $dst = Join-Path $root 'game/img/titul'
 if (Test-Path $src) {
   Get-ChildItem $src -Filter *.png | ForEach-Object {
-    Convert-Sticker $_.FullName (Join-Path $dst $_.Name) '1600x800' 20 '20%'  # odstrani i vlastni okraj a stin samolepky
-    Write-Host "titul/$($_.Name)"
+    $out = Join-Path $dst ($_.BaseName + '.webp')
+    magick $_.FullName -resize '1600x' -strip -quality 88 -define 'webp:alpha-quality=100' $out
+    Write-Host "titul/$($_.BaseName).webp"
   }
 }

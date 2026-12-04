@@ -1,6 +1,6 @@
-# Vládní zmozněnec – promo stránka
+# Vládní zmocněnec – promo stránka
 
-Propagační stránka pro **Vládní zmozněnec**, neoficiální nekomerční satirickou předělávku hry
+Propagační stránka pro **Vládního zmocněnce**, neoficiální nekomerční satirickou předělávku hry
 [Secret Hitler](https://www.secrethitler.com) (Mike Boxleiter, Tommy Maranges, Mac Schubert).
 
 Nativní HTML + Tailwind CSS v4, sestaveno přes Vite, balíčky přes pnpm.

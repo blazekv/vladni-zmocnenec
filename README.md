@@ -1,4 +1,4 @@
-# Vládní zmozněnec
+# Vládní zmocněnec
 
 Satirická společenská hra skrytých rolí o české politice pro **5–10 hráčů**, zdarma ke stažení jako Print & Play.
 
@@ -12,7 +12,6 @@ kterou vytvořili Mike Boxleiter, Tommy Maranges a Mac Schubert.
 
 ```
 game/                     herní stránky: čisté HTML, žádný build
-  index.html              rozcestník s volbou tónu
   pravidla.html           pravidla (A4 na výšku, 2 sloupce)
   print-and-play.html     karty a hrací desky k tisku (A4 na šířku, volitelně s rubem)
   texty.js                všechny texty hry v obou tónech
@@ -28,14 +27,15 @@ Dockerfile, deploy/       produkční image (nginx) pro Docker / Coolify
 
 ### Dva tóny
 
-Všechny texty existují ve dvou variantách: **Satira** a **Hospodská**. Tón se volí na rozcestníku nebo
+Všechny texty existují ve dvou variantách: **Satira** a **Hospodská**. Tón se přepíná v liště nahoře na stránce nebo
 parametrem `?ton=satira` / `?ton=hospodska` a prohlížeč si ho zapamatuje. Nové texty patří do
 `game/texty.js` jako objekt `{ satira: '…', hospodska: '…' }`.
 
 ## Hraní a tisk
 
-1. Otevřete `game/index.html` v prohlížeči (stačí přímo ze souboru, server není potřeba).
-2. Zvolte tón a otevřete **Pravidla** nebo **Print & Play**.
+1. Spusťte promo web (`pnpm dev` ve složce `promo/`, viz níže) a otevřete **Pravidla** nebo **Print & Play**
+   v sekci ke stažení. Herní stránky jsou pod `/hra/`, samostatná úvodní stránka hry už není.
+2. Zvolte tón v liště nahoře.
 3. Klikněte na „Tisk / PDF“. V tiskovém dialogu nastavte:
    - měřítko 100 %,
    - okraje „žádné“,
@@ -68,8 +68,8 @@ Podrobnosti, včetně aktualizace seznamu poslanců z otevřených dat PSP ČR, 
 nginx na portu 80. Konfigurace nginx je v [deploy/nginx.conf](deploy/nginx.conf).
 
 ```sh
-docker build -t vladni-zmoznenec .
-docker run --rm -p 8080:80 vladni-zmoznenec   # http://localhost:8080, hra na /hra/
+docker build -t vladni-zmocnenec .
+docker run --rm -p 8080:80 vladni-zmocnenec   # http://localhost:8080, hra na /hra/
 ```
 
 V Coolify:
@@ -108,7 +108,7 @@ s volnou licencí (s uvedením autora). Oficiální portréty z psp.cz netiskně
 
 Původní hra Secret Hitler je šířena pod licencí
 [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), a proto je pod
-stejnou licencí šířen i Vládní zmozněnec, včetně promo webu. Plné znění je v souboru [LICENSE](LICENSE).
+stejnou licencí šířen i Vládní zmocněnec, včetně promo webu. Plné znění je v souboru [LICENSE](LICENSE).
 
 Hru můžete sdílet a upravovat, pokud:
 

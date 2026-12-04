@@ -1,4 +1,4 @@
-# Vládní zmozněnec – prompts for the board icons
+# Vládní zmocněnec – prompts for the board icons
 
 Image-generation prompts for the 10 images on the game boards (the last pages of Print & Play), for Midjourney or Higgsfield.
 

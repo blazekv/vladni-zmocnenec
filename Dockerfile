@@ -1,6 +1,6 @@
-# Vládní zmozněnec – static site (promo web + game pages under /hra/)
-# Build: docker build -t vladni-zmoznenec .
-# Run:   docker run --rm -p 8080:80 vladni-zmoznenec
+# Vládní zmocněnec – static site (promo web + game pages under /hra/)
+# Build: docker build -t vladni-zmocnenec .
+# Run:   docker run --rm -p 8080:80 vladni-zmocnenec
 
 # ---------- build ----------
 FROM node:24-alpine AS build

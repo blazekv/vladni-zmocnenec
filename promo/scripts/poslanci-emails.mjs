@@ -6,7 +6,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const p of data.poslanci) {
   const url = `https://www.psp.cz/sqw/detail.sqw?id=${p.id}`;
   try {
-    const html = dec.decode(await (await fetch(url, { headers: { 'User-Agent': 'vladni-zmoznenec-promo/1.0' } })).arrayBuffer());
+    const html = dec.decode(await (await fetch(url, { headers: { 'User-Agent': 'vladni-zmocnenec-promo/1.0' } })).arrayBuffer());
     const m = html.match(/class="mail"><a href="mailto:([^"?]+)/i); const mails = m ? [m[1].trim()] : [];
     p.email = mails[0]?.toLowerCase() || null;
   } catch (e) { p.email = null; console.error('fail', p.jmeno, e.message); }

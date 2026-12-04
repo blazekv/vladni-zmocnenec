@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vládní zmozněnec – satirická společenská hra o české politice</title>
-  <meta name="description" content="Vládní zmozněnec je neoficiální, nekomerční satirická předělávka hry Secret Hitler. Odhalte skryté koaliční agenty dřív, než se Turek stane ministrem. Zdarma ke stažení, licence CC BY-NC-SA 4.0.">
+  <title>Vládní zmocněnec – satirická společenská hra o české politice</title>
+  <meta name="description" content="Vládní zmocněnec je neoficiální, nekomerční satirická předělávka hry Secret Hitler. Odhalte skryté koaliční agenty dřív, než se Turek stane ministrem. Zdarma ke stažení, licence CC BY-NC-SA 4.0.">
   <meta name="theme-color" content="#1b1b1b">
-  <meta property="og:title" content="Vládní zmozněnec">
+  <meta property="og:title" content="Vládní zmocněnec">
   <meta property="og:description" content="Dokážete najít a zastavit Turka? Satirická hra skrytých rolí pro 5–10 hráčů. Zdarma, Print &amp; Play.">
-  <meta property="og:image" content="./hra/img/titul/hlavni.png">
+  <meta property="og:image" content="./hra/img/titul/hlavni.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
@@ -20,8 +20,8 @@
 <header class="sticky top-0 z-30 border-b border-white/10 bg-ink/90 backdrop-blur">
   <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3" aria-label="Hlavní navigace">
     <a href="#top" class="flex items-center gap-3 font-head text-2xl font-bold uppercase leading-none tracking-wide">
-      <img src="./hra/img/titul/hlavni.png" alt="" width="80" height="40" class="h-10 w-auto">
-      <span>Vládní <span class="text-koa">zmozněnec</span></span>
+      <img src="./hra/img/titul/hlavni.webp" alt="" width="50" height="40" class="h-10 w-auto">
+      <span>Vládní <span class="text-koa">zmocněnec</span></span>
     </a>
     <button type="button" class="rounded border-2 border-paper px-3 py-1 font-head uppercase md:hidden" data-menu-toggle aria-expanded="false" aria-controls="menu">Menu</button>
     <ul id="menu" data-menu class="hidden w-full flex-col gap-1 pb-2 font-head uppercase tracking-wider md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:pb-0">
@@ -39,12 +39,12 @@
 
 <!-- ============ HERO ============ -->
 <section class="halftone relative overflow-hidden">
-  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-[1.2fr_1fr] md:py-24">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:py-24">
     <div>
       <p class="font-head text-sm uppercase tracking-[.3em] text-koa underline underline-offset-4">Najděte ho dřív, než bude ministrem…</p>
       <h1 class="mt-4 font-bold leading-[.85]">
-        <span class="block text-6xl sm:text-8xl">Vládní</span>
-        <span class="stamp block text-6xl text-koa sm:text-8xl">zmozněnec</span>
+        <span class="block text-4xl sm:text-7xl md:text-5xl lg:text-6xl xl:text-7xl">Vládní</span>
+        <span class="stamp block text-koa text-4xl sm:text-7xl md:text-5xl lg:text-6xl xl:text-7xl">zmocněnec</span>
       </h1>
       <p class="mt-8 max-w-xl text-base leading-relaxed text-paper/90 sm:text-lg">
         Ve Sněmovně se rozhoduje, kdo usedne na ministerstvo životního prostředí. Opozice chce Turka zastavit, koalice ho tam chce dostat – jenže nikdo neví, kdo hraje za koho. A&nbsp;jeden z&nbsp;vás je sám <strong class="text-koa">Turek</strong>. Stačí jedno špatné ANO a&nbsp;Mustang zaparkuje na nádvoří ministerstva.
@@ -80,7 +80,7 @@
         </div>
       </button>
       <!-- hlavní obrázek -->
-      <img src="./hra/img/titul/hlavni.png" alt="Ilustrace: černé SUV s oranžovými okny naráží do obrácené policejní škodovky na zelenou" width="800" height="400" class="drive mx-auto mt-8 w-full max-w-sm">
+      <img src="./hra/img/titul/hlavni.webp" alt="Ilustrace: Filip Turek v obleku s lízátkem se opírá o oranžový veterán" width="800" height="640" class="drive mx-auto mt-8 w-full max-w-sm">
     </div>
   </div>
 </section>
@@ -308,12 +308,12 @@
 
     <div class="mt-8 rounded-xl border-2 border-ink p-6">
       <p class="leading-relaxed">
-        <b>Vládní zmozněnec</b> je neoficiální, nekomerční předělávka (fan remake) hry
+        <b>Vládní zmocněnec</b> je neoficiální, nekomerční předělávka (fan remake) hry
         <a class="font-semibold text-opo underline" href="https://www.secrethitler.com" rel="noopener">Secret Hitler</a>,
         kterou vytvořili <b>Mike Boxleiter, Tommy Maranges a Mac Schubert</b>.
         Původní hra je šířena pod licencí
         <a class="font-semibold text-opo underline" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener">Creative Commons Uveďte původ-Neužívejte komerčně-Zachovejte licenci 4.0 Mezinárodní (CC BY-NC-SA 4.0)</a>.
-        Stejnou licencí šíříme i Vládního zmozněnce a tuto stránku.
+        Stejnou licencí šíříme i Vládního zmocněnce a tuto stránku.
       </p>
       <p class="mt-4 text-sm text-ink/70">Tento projekt není spojen s autory originální hry, není jimi schválen ani podporován.</p>
     </div>
@@ -321,7 +321,7 @@
     <div class="mt-8 grid gap-4 sm:grid-cols-3">
       <div class="rounded-lg bg-ink p-5 text-paper"><p class="font-head text-xl uppercase text-koa">BY · Uveďte původ</p><p class="mt-2 text-sm">Autory originálu uvádíme výše, včetně odkazu a popisu změn.</p></div>
       <div class="rounded-lg bg-ink p-5 text-paper"><p class="font-head text-xl uppercase text-koa">NC · Nekomerčně</p><p class="mt-2 text-sm">Hra je zdarma. Neprodáváme ji a nevyděláváme na ní.</p></div>
-      <div class="rounded-lg bg-ink p-5 text-paper"><p class="font-head text-xl uppercase text-koa">SA · Stejná licence</p><p class="mt-2 text-sm">Úpravy Vládního zmozněnce musíte šířit opět pod CC BY-NC-SA 4.0.</p></div>
+      <div class="rounded-lg bg-ink p-5 text-paper"><p class="font-head text-xl uppercase text-koa">SA · Stejná licence</p><p class="mt-2 text-sm">Úpravy Vládního zmocněnce musíte šířit opět pod CC BY-NC-SA 4.0.</p></div>
     </div>
 
     <details class="mt-8 rounded-lg border border-ink/20 p-5 open:bg-white">
@@ -345,7 +345,7 @@
 <footer class="border-t border-white/10">
   <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-xs text-paper/70 sm:flex-row sm:items-center sm:justify-between">
     <p>
-      © <span id="year">2026</span> Vládní zmozněnec · neoficiální satirická předělávka hry
+      © <span id="year">2026</span> Vládní zmocněnec · neoficiální satirická předělávka hry
       <a class="underline hover:text-koa" href="https://www.secrethitler.com" rel="noopener">Secret Hitler</a>
       (Mike Boxleiter, Tommy Maranges, Mac Schubert)
     </p>

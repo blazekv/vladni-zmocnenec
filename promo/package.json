@@ -1,8 +1,8 @@
 {
-  "name": "vladni-zmoznenec-promo",
+  "name": "vladni-zmocnenec-promo",
   "version": "1.0.0",
   "private": true,
-  "description": "Promo stránka pro Vládní zmozněnec – neoficiální nekomerční předělávku hry Secret Hitler (CC BY-NC-SA 4.0)",
+  "description": "Promo stránka pro Vládního zmocněnce – neoficiální nekomerční předělávku hry Secret Hitler (CC BY-NC-SA 4.0)",
   "license": "CC-BY-NC-SA-4.0",
   "type": "module",
   "scripts": {

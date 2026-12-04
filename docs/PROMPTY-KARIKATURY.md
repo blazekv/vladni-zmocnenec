@@ -1,4 +1,4 @@
-# Vládní zmozněnec – prompts for the role-card caricatures
+# Vládní zmocněnec – prompts for the role-card caricatures
 
 Image-generation prompts for the 21 portraits on the secret-role cards. Attach a reference photo of the person to every prompt. Each prompt describes **only the situation, props and style**. Appearance (face, hair, beard, build) is left to the photo.
 

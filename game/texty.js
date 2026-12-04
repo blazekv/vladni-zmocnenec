@@ -1,5 +1,5 @@
 /*
- * Vládní zmozněnec – veškeré texty hry.
+ * Vládní zmocněnec – veškeré texty hry.
  * Každý text, který se liší podle tónu, je objekt { satira: '…', hospodska: '…' }.
  * Funkce t(x) vrátí správnou variantu podle zvoleného tónu.
  */
@@ -11,14 +11,14 @@
   function zjistiTon() {
     var p = new URLSearchParams(location.search).get('ton');
     if (p && TONY[p]) return p;
-    try { var s = localStorage.getItem('vladni-zmoznenec-ton'); if (s && TONY[s]) return s; } catch (e) {}
+    try { var s = localStorage.getItem('vladni-zmocnenec-ton'); if (s && TONY[s]) return s; } catch (e) {}
     return 'satira';
   }
   var ton = zjistiTon();
   function nastavTon(novy) {
     if (!TONY[novy]) return;
     ton = novy;
-    try { localStorage.setItem('vladni-zmoznenec-ton', novy); } catch (e) {}
+    try { localStorage.setItem('vladni-zmocnenec-ton', novy); } catch (e) {}
     var u = new URL(location.href); u.searchParams.set('ton', novy);
     history.replaceState(null, '', u);
   }
@@ -49,7 +49,7 @@
 
   // ---------- jména prvků (stejná v obou tónech) ----------
   var POJMY = {
-    hra: 'Vládní zmozněnec',
+    hra: 'Vládní zmocněnec',
     opozice: 'Opozice', koalice: 'Koalice', turek: 'Turek',
     prezident: 'Prezident', ministr: 'Ministr ŽP', ministrDlouze: 'Ministr životního prostředí',
     ano: 'ANO', ne: 'NE',
@@ -192,9 +192,9 @@
   };
 
   // ---------- obrázek na titulních stranách ----------
-  // img/titul/hlavni.png (scripts/ikony.ps1); dokud chybí, ukáže se původní Mustang
+  // img/titul/hlavni.webp (scripts/ikony.ps1); dokud chybí, ukáže se původní Mustang
   function titulniObrazek() {
-    return '<img src="img/titul/hlavni.png" alt="Hlavní obrázek hry" onerror="this.outerHTML = window.ST.IKONY.mustang">';
+    return '<img src="img/titul/hlavni.webp" alt="Hlavní obrázek hry" onerror="this.outerHTML = window.ST.IKONY.mustang">';
   }
 
   // ---------- příběh (lore) ----------
@@ -219,8 +219,8 @@
   var PRAVIDLA = {
     podtitul: 'Najděte ho dřív, než bude ministrem…',
     uvodHry: {
-      satira: 'Ve hře Vládní zmozněnec jste čeští poslanci a ve Sněmovně se rozhoduje, kdo usedne na ministerstvo životního prostředí. Opozice chce Turka zastavit, koalice ho tam chce dostat – jenže nikdo neví, kdo hraje za koho. A jeden z vás je sám Turek.',
-      hospodska: 'Ve hře Vládní zmozněnec jste poslanci a jde se rozhodnout, kdo dostane ministerstvo životního prostředí. Opozice chce Turka zastavit, koalice ho tam chce dostrkat – jenže nikdo neví, kdo kope za koho. A jeden z vás je sám Turek. Nikomu nevěřte, hlavně ne tomu, kdo vám nabízí odvoz.'
+      satira: 'Ve hře Vládní zmocněnec jste čeští poslanci a ve Sněmovně se rozhoduje, kdo usedne na ministerstvo životního prostředí. Opozice chce Turka zastavit, koalice ho tam chce dostat – jenže nikdo neví, kdo hraje za koho. A jeden z vás je sám Turek.',
+      hospodska: 'Ve hře Vládní zmocněnec jste poslanci a jde se rozhodnout, kdo dostane ministerstvo životního prostředí. Opozice chce Turka zastavit, koalice ho tam chce dostrkat – jenže nikdo neví, kdo kope za koho. A jeden z vás je sám Turek. Nikomu nevěřte, hlavně ne tomu, kdo vám nabízí odvoz.'
     },
     tipy: {
       satira: [
@@ -328,7 +328,7 @@
   window.ST.toolbar = function (nazev, onChange) {
     var bar = document.createElement('div');
     bar.className = 'toolbar';
-    var html = '<a href="index.html">← Vládní zmozněnec</a><span>· ' + nazev + '</span><span class="spacer"></span><span>Tón:</span>';
+    var html = '<a href="../">← Vládní zmocněnec</a><span>· ' + nazev + '</span><span class="spacer"></span><span>Tón:</span>';
     Object.keys(TONY).forEach(function (k) {
       html += '<button data-ton="' + k + '" class="' + (k === ton ? 'active' : '') + '">' + TONY[k] + '</button>';
     });

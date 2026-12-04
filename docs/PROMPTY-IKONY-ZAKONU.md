@@ -1,4 +1,4 @@
-# Vládní zmozněnec – prompts for the law-card icons
+# Vládní zmocněnec – prompts for the law-card icons
 
 Image-generation prompts for the 17 icons on the law tiles (Midjourney or Higgsfield).
 
