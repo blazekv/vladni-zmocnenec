@@ -76,13 +76,13 @@
                 hospodska: '„Můj stavební systém vyhodili do koše. Turka tam klidně hodím taky.“' } },
     { id: 'fiala', tym: 'opozice', jmeno: 'Petr Fiala', strana: 'ODS · expremiér',
       hlaska: { satira: '„Jsem teď svobodnější. Některé věci bych si jako premiér nedovolil. Třeba vás všechny podezírat.“',
-                hospodska: '„Konečně řadovej poslanec. Žádný ‚vnímám to v kontextu‘ – Turek ministrem? Ani za zlatý prase.“' } },
+                hospodska: '„Učil jsem politologii dvacet let. Turka bych nepustil ani ke zkoušce, natož na ministerstvo.“' } },
     { id: 'pekarova', tym: 'opozice', jmeno: 'Markéta Pekarová Adamová', strana: 'TOP 09 · exšéfka Sněmovny',
       hlaska: { satira: '„Z KPMG jsem si odskočila jen na jedno hlasování. Vyúčtuju ho po hodinách.“',
                 hospodska: '„S Okamurou jsem se hádala ve Sněmovně i v televizi. Klidně si dám třetí kolo.“' } },
     { id: 'pavel', tym: 'opozice', jmeno: 'Petr Pavel', strana: 'nestraník · prezident',
       hlaska: { satira: '„Nejde o trest, ale o preventivní nástroj obranyschopné demokracie. Zkráceně: ne.“',
-                hospodska: '„Babišovi jsem to vysvětlil na tři strany. Verze pro hospodu: Turka nepodepíšu.“' } },
+                hospodska: '„Ty příspěvky Turka prej psal kamarád z jeho mobilu. Tak ať ministra dělá ten kamarád.“' } },
     { id: 'benda', tym: 'opozice', jmeno: 'Marek Benda', strana: 'ODS · předseda klubu',
       hlaska: { satira: '„Koalice se chová jako barbaři. Sedím tu od roku 1990, barbarů jsem přežil několik.“',
                 hospodska: '„Obstrukce? Mám v šuplíku projev na čtrnáct hodin. Turka jmenujou leda po půlnoci.“' } },
@@ -129,7 +129,7 @@
     // TUREK (1)
     { id: 'turek', tym: 'turek', jmeno: 'Filip Turek', strana: 'Motoristé · zmocněnec pro Green Deal',
       hlaska: { satira: '„Klimatické cíle jsou horší než komunistické pětiletky. Mě ale klidně jmenujte na pět let.“',
-                hospodska: '„Kopeme si vlastní zelenej hrob! Zmocněnce dělám zadarmo, ale tu cedulku ‚ministr‘ chci, do háje.“' } }
+                hospodska: '„Green Deal je hrob Evropy. Já ho kopu zadarmo – jen mi na lopatu napište ‚ministr‘.“' } }
   ];
 
   // ---------- zákony (6 opozičních, 11 koaličních) ----------
@@ -245,7 +245,7 @@
       hospodska: 'Pokud kauza trefí Turka, novináři právě vyhrabali jeho staré příspěvky a je po něm – Opozice vyhrává a může jít slavit na Letnou.'
     },
     letnaFlavor: {
-      satira: 'Tři neúspěšné vlády za sebou a lidé vyrážejí na Letnou.',
+      satira: 'Tři hlasování o nedůvěře vládě za sebou a lidé vyrážejí na Letnou.',
       hospodska: 'Třikrát v řadě se nedohodnete a národ to nevydrží – Letná je plná a transparenty jsou nachystané.'
     },
     dekujeme: {

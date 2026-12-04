@@ -44,6 +44,8 @@
   .ok { color: #7bd88f; }
   .body-spec p { margin: 8px 0 0; font-size: 15px; }
   h2.sec { font: 700 18px system-ui, sans-serif; margin: 36px 0 12px; }
+  /* ukázka Print & Play ve vybraných písmech */
+  .pnp { width: 100%; height: 80vh; border: 2px solid #2a2a2a; border-radius: 12px; background: #e6e2d8; display: block; }
 </style>
 </head>
 <body>
@@ -71,6 +73,11 @@
     </div>
     <img src="img/titul/hlavni.webp" alt="Hlavní obrázek hry">
   </section>
+
+  <h2 class="sec">Print &amp; Play ve vybraných písmech</h2>
+  <p class="muted">Skutečná stránka Print &amp; Play s písmy z výběru nahoře. Tón (satira / hospodská) přepnete v její liště.
+    Umělé ztučnění je vypnuté, takže nadpisy vypadají jako v tisku. <a href="print-and-play.html" style="color:var(--koa)">Otevřít samostatně</a></p>
+  <iframe class="pnp" id="pnp" src="print-and-play.html" title="Print &amp; Play ve vybraných písmech"></iframe>
 
   <h2 class="sec">Písma na nadpisy a logo</h2>
   <div class="grid" id="heads"></div>
@@ -145,8 +152,27 @@
     document.querySelectorAll('#heads .spec').forEach(function (e, i) { e.classList.toggle('active', i == selH.value); });
     document.querySelectorAll('#bodies .spec').forEach(function (e, i) { e.classList.toggle('active', i == selB.value); });
     fit(document.getElementById('hero'));
+    pnp();
   }
   selH.onchange = selB.onchange = apply;
+
+  // Print & Play v iframu: přepíše --head / --mono a načte vybraná písma
+  var ifr = document.getElementById('pnp');
+  function pnp() {
+    var d = ifr.contentDocument;
+    if (!d || !d.head) return;
+    var h = HEADS[selH.value], b = BODIES[selB.value];
+    var link = d.getElementById('fontTestGf') || d.head.appendChild(Object.assign(d.createElement('link'), { id: 'fontTestGf', rel: 'stylesheet' }));
+    var st = d.getElementById('fontTest') || d.head.appendChild(Object.assign(d.createElement('style'), { id: 'fontTest' }));
+    link.href = 'https://fonts.googleapis.com/css2?family=' + h[0].replace(/ /g, '+') + ':wght@' + h[1] +
+      '&family=' + b[0].replace(/ /g, '+') + ':wght@' + b[1] + '&display=swap';
+    // stránky A4 na šířku mají ~1130 px; v úzkém okně se zmenší, aby nebylo nutné posouvat do strany
+    var zoom = Math.min(1, ifr.clientWidth / 1180).toFixed(3);
+    st.textContent = ':root { --head: ' + fam(h) + ', sans-serif; --mono: ' + fam(b) + ', monospace; } * { font-synthesis: none; }' +
+      ' @media screen { html { zoom: ' + zoom + '; } }';
+  }
+  ifr.addEventListener('load', pnp);
+  window.addEventListener('resize', pnp);
 
   var heads = document.getElementById('heads');
   HEADS.forEach(function (f, i) {
