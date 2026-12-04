@@ -14,6 +14,7 @@ kterou vytvořili Mike Boxleiter, Tommy Maranges a Mac Schubert.
 game/                     herní stránky: čisté HTML, žádný build
   pravidla.html           pravidla (A4 na výšku, 2 sloupce)
   print-and-play.html     karty a hrací desky k tisku (A4 na šířku, volitelně s rubem)
+  fonty.html              zkouška písem (Google Fonts, kontrola češtiny), na webu /hra/fonty.html
   texty.js                všechny texty hry v obou tónech
   styles.css              společné styly
   img/portrety/           portréty na karty tajných rolí (viz README.txt)

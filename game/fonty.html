@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vládní zmocněnec – zkouška písem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gf" rel="stylesheet">
+<style>
+  :root { --koa: #f07c1b; --opo: #1f5fa8; --ink: #1b1b1b; --paper: #fbf8f1; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font: 15px/1.5 'Courier New', monospace; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  h1.page { font: 700 22px/1.2 system-ui, sans-serif; margin: 0 0 4px; }
+  .muted { opacity: .65; font-size: 13px; font-family: system-ui, sans-serif; }
+  .picker { position: sticky; top: 0; z-index: 5; background: #111; border-bottom: 1px solid #333; padding: 10px 24px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font: 14px system-ui, sans-serif; }
+  .picker select { font: inherit; padding: 4px 6px; }
+  .picker a { color: var(--koa); }
+  /* ukázka hero */
+  .hero { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 32px; align-items: center; background: #131313; border-radius: 14px; padding: 32px; margin: 20px 0 36px; }
+  @media (max-width: 800px) { .hero { grid-template-columns: minmax(0,1fr); padding: 20px; } }
+  .hero img { width: 100%; display: block; }
+  .kicker { letter-spacing: .3em; text-transform: uppercase; color: var(--koa); text-decoration: underline; text-underline-offset: 4px; font-size: 13px; }
+  .logo { text-transform: uppercase; line-height: .9; margin: 12px 0 18px; padding-top: .1em; }
+  .logo span { display: block; white-space: nowrap; width: max-content; }
+  .logo .l2 { color: var(--koa); text-shadow: 5px 5px 0 var(--opo); }
+  .btn { display: inline-block; background: var(--koa); color: var(--ink); padding: 10px 22px; border-radius: 6px; text-transform: uppercase; letter-spacing: .05em; font-size: 18px; margin: 0 8px 8px 0; }
+  .btn.o { background: none; color: var(--paper); border: 2px solid var(--paper); }
+  .card { display: inline-block; vertical-align: top; width: 170px; background: #fff; color: #111; border: 6px solid var(--koa); border-radius: 10px; padding: 10px; margin-top: 10px; text-align: center; }
+  .card .t { text-transform: uppercase; font-size: 22px; line-height: 1; }
+  .card .s { font-size: 11px; margin-top: 6px; }
+  /* mřížky písem */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+  .spec { background: #131313; border: 2px solid #2a2a2a; border-radius: 12px; padding: 16px; cursor: pointer; }
+  .spec:hover { border-color: #555; }
+  .spec.active { border-color: var(--koa); }
+  .spec .meta { font: 12px system-ui, sans-serif; display: flex; justify-content: space-between; gap: 8px; opacity: .8; }
+  .spec .meta b { font-size: 14px; }
+  .spec .logo .l2 { text-shadow: 3px 3px 0 var(--opo); }
+  .spec .cz { font-size: 22px; }
+  .tag { font: 700 10px system-ui, sans-serif; background: var(--koa); color: var(--ink); border-radius: 3px; padding: 1px 5px; margin-left: 6px; text-transform: uppercase; }
+  .bad { color: #ff6b6b; font-weight: 700; }
+  .ok { color: #7bd88f; }
+  .body-spec p { margin: 8px 0 0; font-size: 15px; }
+  h2.sec { font: 700 18px system-ui, sans-serif; margin: 36px 0 12px; }
+</style>
+</head>
+<body>
+<div class="picker">
+  <b>Ukázka:</b>
+  <label>Nadpisy <select id="selHead"></select></label>
+  <label>Text <select id="selBody"></select></label>
+  <a href="../">← zpět na web</a>
+</div>
+<main>
+  <h1 class="page">Vládní zmocněnec – zkouška písem</h1>
+  <p class="muted">Kliknutím na kartu písmo vyzkoušíte v ukázce nahoře. Všechna písma jsou z Google Fonts (SIL Open Font License / Apache 2.0).
+    ✓ = písmo má všechna česká písmena (ěščřžýáíéůúťďň), ✗ = některá chybí a prohlížeč je dokreslí jiným písmem.
+    Štítek „na webu“ označuje písma, která hra právě používá (game/styles.css, promo/src/style.css).</p>
+
+  <section class="hero" id="hero">
+    <div>
+      <div class="kicker hb">Najděte ho dřív, než bude ministrem…</div>
+      <div class="logo hh"><span class="l1">Vládní</span><span class="l2">zmocněnec</span></div>
+      <p class="bb">Ve Sněmovně se rozhoduje, kdo usedne na ministerstvo životního prostředí. Opozice chce Turka zastavit, koalice ho tam chce dostat – jenže nikdo neví, kdo hraje za koho. A jeden z vás je sám <b style="color:var(--koa)">Turek</b>.</p>
+      <span class="btn hh">Stáhnout Print &amp; Play</span><span class="btn o hh">Jak se hraje</span>
+      <div>
+        <div class="card"><div class="t hh">Koaliční<br>zákon</div><div class="s bb">Až po odborném posouzení bezpečnosti. Odborník: Filip Turek.</div></div>
+      </div>
+    </div>
+    <img src="img/titul/hlavni.webp" alt="Hlavní obrázek hry">
+  </section>
+
+  <h2 class="sec">Písma na nadpisy a logo</h2>
+  <div class="grid" id="heads"></div>
+
+  <h2 class="sec">Písma na běžný text</h2>
+  <div class="grid" id="bodies"></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  // [rodina, váha, popis]; písma bez české diakritiky (Bowlby One, Passion One, Lilita One, Chango, Rye) vynechána
+  var HEADS = [
+    ['Alfa Slab One', 400, 'tučný patkový – westernový plakát'],
+    ['Oswald', 700, 'úzké, neutrální (původní)'],
+    ['Anton', 400, 'úzký plakátový grotesk'],
+    ['Bebas Neue', 400, 'filmový plakát, jen verzálky'],
+    ['Archivo Black', 400, 'těžký grotesk, retro reklama'],
+    ['Titan One', 400, 'kulatý, hravý, kreslený'],
+    ['Bangers', 400, 'komiks, kurzíva'],
+    ['Shrikhand', 400, 'retro kaligrafický, nálepka'],
+    ['Righteous', 400, 'art deco / 60s auta'],
+    ['Staatliches', 400, 'úzký retro, propagandistický'],
+    ['Big Shoulders Display', 900, 'industriální americký'],
+    ['Ultra', 400, 'tučná patka, 60s noviny'],
+    ['Abril Fatface', 400, 'kontrastní didot, časopis'],
+    ['Bungee', 400, 'pouliční značení'],
+    ['Racing Sans One', 400, 'závodní kurzíva'],
+    ['Russo One', 400, 'motoristický, technický'],
+    ['Black Ops One', 400, 'šablona, tajná služba']
+  ];
+  var BODIES = [
+    ['Special Elite', 400, 'opotřebovaný psací stroj'],
+    ['IBM Plex Mono', 400, 'strojopis (původní)'],
+    ['Courier Prime', 400, 'klasický psací stroj'],
+    ['Space Mono', 400, 'retro-futuristický strojopis'],
+    ['Zilla Slab', 400, 'patkový, novinový'],
+    ['Bitter', 400, 'patkový, dobře čitelný'],
+    ['Archivo Narrow', 400, 'úzký grotesk'],
+    ['Barlow Condensed', 500, 'úzký grotesk, silniční značení']
+  ];
+  var NA_WEBU = { 'Alfa Slab One': 1, 'Special Elite': 1 };
+  var all = HEADS.concat(BODIES);
+  var gf = document.getElementById('gf');
+  var cssNacteno = new Promise(function (ok) { gf.onload = gf.onerror = ok; });
+  gf.href = 'https://fonts.googleapis.com/css2?' +
+    all.map(function (f) { return 'family=' + f[0].replace(/ /g, '+') + ':wght@' + f[1]; }).join('&') + '&display=swap';
+
+  var CZ = 'ĚŠČŘŽÝÁÍÉŮÚŤĎŇ ěščřžýáíéůúťďň';
+  function fam(f) { return "'" + f[0] + "'"; }
+  function nazev(f) { return '<b>' + f[0] + '</b>' + (NA_WEBU[f[0]] ? '<span class="tag">na webu</span>' : ''); }
+
+  var selH = document.getElementById('selHead'), selB = document.getElementById('selBody');
+  HEADS.forEach(function (f, i) { selH.add(new Option(f[0], i)); });
+  BODIES.forEach(function (f, i) { selB.add(new Option(f[0], i)); });
+
+  // velikost loga podle šířky sloupce (široká písma by přetekla)
+  function fit(root) {
+    root.querySelectorAll('.logo').forEach(function (lg) {
+      var max = lg.closest('.spec') ? 52 : 96, w = lg.clientWidth;
+      lg.querySelectorAll('span').forEach(function (s) {
+        s.style.fontSize = max + 'px';
+        var sw = s.getBoundingClientRect().width;
+        if (sw > w) s.style.fontSize = Math.floor(max * w / sw) + 'px';
+      });
+    });
+  }
+
+  function apply() {
+    var h = HEADS[selH.value], b = BODIES[selB.value];
+    document.querySelectorAll('#hero .hh').forEach(function (e) { e.style.fontFamily = fam(h) + ', sans-serif'; e.style.fontWeight = h[1]; });
+    document.querySelectorAll('#hero .hb, #hero .bb').forEach(function (e) { e.style.fontFamily = fam(b) + ', monospace'; });
+    document.querySelectorAll('#heads .spec').forEach(function (e, i) { e.classList.toggle('active', i == selH.value); });
+    document.querySelectorAll('#bodies .spec').forEach(function (e, i) { e.classList.toggle('active', i == selB.value); });
+    fit(document.getElementById('hero'));
+  }
+  selH.onchange = selB.onchange = apply;
+
+  var heads = document.getElementById('heads');
+  HEADS.forEach(function (f, i) {
+    var d = document.createElement('div'); d.className = 'spec';
+    var st = 'font-family:' + fam(f) + ';font-weight:' + f[1];
+    d.innerHTML = '<div class="meta"><span>' + nazev(f) + ' · ' + f[2] + '</span><span class="st" data-i="h' + i + '">…</span></div>' +
+      '<div class="logo" style="' + st + '"><span class="l1">Vládní</span><span class="l2">zmocněnec</span></div>' +
+      '<div class="cz" style="' + st + '">' + CZ + '</div>';
+    d.onclick = function () { selH.value = i; apply(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    heads.appendChild(d);
+  });
+  var bodies = document.getElementById('bodies');
+  BODIES.forEach(function (f, i) {
+    var d = document.createElement('div'); d.className = 'spec body-spec';
+    d.innerHTML = '<div class="meta"><span>' + nazev(f) + ' · ' + f[2] + '</span><span class="st" data-i="b' + i + '">…</span></div>' +
+      '<p style="font-family:' + fam(f) + '">Prezident Petr Pavel si kandidáta pozve, pročte si jeho staré příspěvky na sociálních sítích a pronese jedno krátké slovo: ne. Příliš žluťoučký kůň úpěl ďábelské ódy.</p>';
+    d.onclick = function () { selB.value = i; apply(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    bodies.appendChild(d);
+  });
+  apply();
+  document.fonts.ready.then(function () { fit(document); });
+  window.addEventListener('resize', function () { fit(document); });
+
+  // kontrola češtiny: když písmo znak nemá, šířka se liší podle záložního písma
+  var c = document.createElement('canvas').getContext('2d');
+  function chybi(f) {
+    var m = [];
+    for (var k = 0; k < CZ.length; k++) {
+      var ch = CZ[k]; if (ch === ' ') continue;
+      c.font = f[1] + ' 40px ' + fam(f) + ', monospace'; var a = c.measureText(ch).width;
+      c.font = f[1] + ' 40px ' + fam(f) + ', serif'; var b = c.measureText(ch).width;
+      if (Math.abs(a - b) > 0.01) m.push(ch);
+    }
+    return m;
+  }
+  cssNacteno.then(function () {
+    return Promise.all(all.map(function (f) { return document.fonts.load(f[1] + ' 40px ' + fam(f), CZ); }));
+  }).then(function () {
+    var res = {};
+    HEADS.forEach(function (f, i) { res['h' + i] = chybi(f); });
+    BODIES.forEach(function (f, i) { res['b' + i] = chybi(f); });
+    document.querySelectorAll('.st').forEach(function (e) {
+      var m = res[e.dataset.i];
+      e.innerHTML = m.length ? '<span class="bad">✗ chybí ' + m.join('') + '</span>' : '<span class="ok">✓ čeština</span>';
+    });
+    fit(document);
+    window.FONT_CHECK = res;
+  });
+})();
+</script>
+</body>
+</html>
