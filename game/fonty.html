@@ -59,7 +59,7 @@
   <h1 class="page">Vládní zmocněnec – zkouška písem</h1>
   <p class="muted">Kliknutím na kartu písmo vyzkoušíte v ukázce nahoře. Všechna písma jsou z Google Fonts (SIL Open Font License / Apache 2.0).
     ✓ = písmo má všechna česká písmena (ěščřžýáíéůúťďň), ✗ = některá chybí a prohlížeč je dokreslí jiným písmem.
-    Štítek „na webu“ označuje písma, která hra právě používá (game/styles.css, promo/src/style.css).</p>
+    Štítky ukazují, co se právě používá: „promo“ = nadpisy na webu (promo/src/style.css), „karty“ = nadpisy karet a pravidel (game/styles.css), „text“ = běžný text všude.</p>
 
   <section class="hero" id="hero">
     <div>
@@ -118,7 +118,7 @@
     ['Archivo Narrow', 400, 'úzký grotesk'],
     ['Barlow Condensed', 500, 'úzký grotesk, silniční značení']
   ];
-  var NA_WEBU = { 'Alfa Slab One': 1, 'Special Elite': 1 };
+  var NA_WEBU = { 'Bangers': 'promo', 'Racing Sans One': 'karty', 'IBM Plex Mono': 'text' };
   var all = HEADS.concat(BODIES);
   var gf = document.getElementById('gf');
   var cssNacteno = new Promise(function (ok) { gf.onload = gf.onerror = ok; });
@@ -127,7 +127,7 @@
 
   var CZ = 'ĚŠČŘŽÝÁÍÉŮÚŤĎŇ ěščřžýáíéůúťďň';
   function fam(f) { return "'" + f[0] + "'"; }
-  function nazev(f) { return '<b>' + f[0] + '</b>' + (NA_WEBU[f[0]] ? '<span class="tag">na webu</span>' : ''); }
+  function nazev(f) { return '<b>' + f[0] + '</b>' + (NA_WEBU[f[0]] ? '<span class="tag">' + NA_WEBU[f[0]] + '</span>' : ''); }
 
   var selH = document.getElementById('selHead'), selB = document.getElementById('selBody');
   HEADS.forEach(function (f, i) { selH.add(new Option(f[0], i)); });
@@ -155,6 +155,9 @@
     pnp();
   }
   selH.onchange = selB.onchange = apply;
+  // výchozí výběr = písma hry (karty + text)
+  HEADS.forEach(function (f, i) { if (NA_WEBU[f[0]] === 'karty') selH.value = i; });
+  BODIES.forEach(function (f, i) { if (NA_WEBU[f[0]]) selB.value = i; });
 
   // Print & Play v iframu: přepíše --head / --mono a načte vybraná písma
   var ifr = document.getElementById('pnp');
