@@ -30,7 +30,7 @@ Názvy souborů:
     babis.png      Andrej Babiš (ANO, premiér)
     schillerova.png Alena Schillerová (ANO)
     nacher.png     Patrik Nacher (ANO)
-    mala.png       Taťána Malá (ANO)
+    klempir.png    Oto Klempíř (Motoristé sobě)
 
   TUREK
     turek.png      Filip Turek (Motoristé sobě)

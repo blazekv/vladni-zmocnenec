@@ -33,7 +33,7 @@ Attach one of these to each prompt. **Wikimedia Commons** photos are free-licens
 | `babis.png` | Andrej Babiš | [2025 · 1722×2297](https://commons.wikimedia.org/wiki/File:Andrej_Babi%C5%A1_2025_(cropped).jpg) – CC0, Vox España | [portrait](https://www.psp.cz/eknih/cdrom/2025ps/eknih/2025ps/poslanci/i6150.jpg) · [profile](https://www.psp.cz/sqw/detail.sqw?id=6150) |
 | `schillerova.png` | Alena Schillerová | [2026 · 758×1043](https://commons.wikimedia.org/wiki/File:Alena_Schillerov%C3%A1_2026_portrait_crop_3.jpg) – CC BY 4.0, European Commission (Milan Kammermayer) | [portrait](https://www.psp.cz/eknih/cdrom/2025ps/eknih/2025ps/poslanci/i6545.jpg) · [profile](https://www.psp.cz/sqw/detail.sqw?id=6545) |
 | `nacher.png` | Patrik Nacher | [2020 · 899×1096](https://commons.wikimedia.org/wiki/File:Patrik_Nacher_2020-06-09_03.jpg) – CC BY-SA 2.0, pirati.cz | [portrait](https://www.psp.cz/eknih/cdrom/2025ps/eknih/2025ps/poslanci/i6487.jpg) · [profile](https://www.psp.cz/sqw/detail.sqw?id=6487) |
-| `mala.png` | Taťána Malá | [2016 · 1098×1745](https://commons.wikimedia.org/wiki/File:Mala_tatana.jpg) – CC BY-SA 4.0, OISV | [portrait](https://www.psp.cz/eknih/cdrom/2025ps/eknih/2025ps/poslanci/i6468.jpg) · [profile](https://www.psp.cz/sqw/detail.sqw?id=6468) |
+| `klempir.png` | Oto Klempíř | — (hotová karikatura dodaná autorem) | [portrait](https://www.psp.cz/eknih/cdrom/2025ps/eknih/2025ps/poslanci/i7010.jpg) · [profile](https://www.psp.cz/sqw/detail.sqw?id=7010) |
 
 **Opozice**
 
@@ -163,20 +163,10 @@ Attach one of these to each prompt. **Wikimedia Commons** photos are free-licens
 >
 > No text, no letters, no logos, no watermark, no frame or border.
 
-### Taťána Malá – `mala.png`
-*Basis: chair of the ANO parliamentary club. Leads the biggest club in the Chamber and loudly called for "finding someone who will beat President Pavel".*
+### Oto Klempíř – `klempir.png`
+*Basis: Motoristé minister of culture and former J.A.R. frontman. Flip-flopped on TV/radio licence fees (keep them in December 2025, abolish them a month later), said StarDance does not belong on public TV, fired the heads of the National Gallery and the Lidice Memorial.*
 
-> Satirical political caricature of the woman in the attached reference photo, for a satirical party board game card. Keep her facial features and hairstyle clearly recognizable from the photo, but exaggerate them in a playful cartoon way.
->
-> Pose and situation: head and shoulders, big head on a small body. A confident, combative smile with a raised chin. Outfit: smart business jacket. She raises one hand high like a conductor signalling the club to vote, holding up a large voting card with a green check mark (no text). Behind her, slightly blurred, rows of identical deputies raising their hands in perfect unison.
->
-> Style: flat vector illustration, bold thick black outlines, retro propaganda-poster look with a mid-century political cartoon feel. Simple shapes, minimal shading with 2–3 flat tones, subtle halftone texture.
->
-> Colors: limited palette of orange #F07C1B, dark orange #B9520A, near-black #1B1B1B and off-white #FBF8F1 for highlights. Plain near-black #1B1B1B background.
->
-> Composition: landscape 6:5 aspect ratio (e.g. 1200×1000 px), face centered in the upper half, a little space around the head, readable when printed small (46×38 mm).
->
-> No text, no letters, no logos, no watermark, no frame or border.
+> Artwork supplied ready-made (no prompt): bald, smiling caricature in black-rimmed glasses and a dark jacket, holding a vintage microphone in one hand and cutting the cable of a retro TV with orange scissors in the other, in front of an orange theatre curtain.
 
 ---
 

@@ -123,9 +123,9 @@
     { id: 'nacher', tym: 'koalice', jmeno: 'Patrik Nacher', strana: 'ANO · místopředseda Sněmovny',
       hlaska: { satira: '„Jako ochránce spotřebitelů upozorňuji: tahle hra nemá skryté poplatky. Jen skryté koaličníky.“',
                 hospodska: '„Na mě se články psát můžou, ale na Turka ne? To je dvojí metr, dámy a pánové.“' } },
-    { id: 'mala', tym: 'koalice', jmeno: 'Taťána Malá', strana: 'ANO · předsedkyně klubu',
-      hlaska: { satira: '„Musíme najít někoho, kdo Pavla porazí. Zatím hledám aspoň někoho, kdo ho přemluví.“',
-                hospodska: '„Klub ANO hlasuje jednotně. Já řeknu ANO, oni řeknou ANO – a Turek je ministr.“' } },
+    { id: 'klempir', tym: 'koalice', jmeno: 'Oto Klempíř', strana: 'Motoristé · ministr kultury',
+      hlaska: { satira: '„StarDance do veřejnoprávní televize nepatří. Turek na ministerstvo ano – je to licencovaný formát Motoristů.“',
+                hospodska: '„Dvacet let jsem dělal bigbít s J.A.R. Na Hradě zahraju tak nahlas, že Turka jmenujou, jen abych přestal.“' } },
     // TUREK (1)
     { id: 'turek', tym: 'turek', jmeno: 'Filip Turek', strana: 'Motoristé · zmocněnec pro Green Deal',
       hlaska: { satira: '„Klimatické cíle jsou horší než komunistické pětiletky. Mě ale klidně jmenujte na pět let.“',
