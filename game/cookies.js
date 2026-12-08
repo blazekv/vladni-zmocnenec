@@ -16,6 +16,9 @@
     var stav = hodnota === 'granted' ? 'granted' : 'denied';
     // gtag() definuje inline skript v <head>; Consent Mode čte jen objekt arguments, ne pole
     if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: stav });
+    // GA4 tag v GTM se spouští při inicializaci (to ještě souhlas nebyl) a navíc touhle událostí,
+    // aby se návštěva započítala hned po kliknutí, ne až na další stránce
+    if (stav === 'granted') { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'vz_souhlas_analytika' }); }
     zavri();
   }
 
