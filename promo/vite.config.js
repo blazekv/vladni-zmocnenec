@@ -6,7 +6,7 @@ import { extname, join, resolve } from 'node:path';
 // Herní stránky (pravidla, Print & Play) leží v ../game.
 // V dev režimu je servírujeme pod /hra/, při buildu je zkopírujeme do dist/hra/.
 const GAME_DIR = resolve(__dirname, '..', 'game');
-const GAME_FILES = ['pravidla.html', 'print-and-play.html', 'fonty.html', 'styles.css', 'texty.js', 'img'];
+const GAME_FILES = ['pravidla.html', 'print-and-play.html', 'fonty.html', 'styles.css', 'texty.js', 'cookies.js', 'img'];
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8' };
 
 function gamePages() {

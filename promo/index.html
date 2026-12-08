@@ -2,12 +2,16 @@
 <html lang="cs">
 <head>
   <!-- Google Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KHWZCTN3"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    var vzSouhlas = null; try { vzSouhlas = localStorage.getItem('vz-cookies'); } catch (e) {}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      analytics_storage: vzSouhlas === 'granted' ? 'granted' : 'denied' });
     gtag('js', new Date());
   </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KHWZCTN3"></script>
+  <script defer src="./hra/cookies.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vládní zmocněnec – satirická společenská hra o české politice</title>
@@ -361,6 +365,7 @@
     </p>
     <p>
       <a class="underline hover:text-koa" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener">CC BY-NC-SA 4.0</a> · nekomerční parodie
+      · <a class="underline hover:text-koa" href="#" data-cookies-nastaveni>Nastavení cookies</a>
     </p>
   </div>
 </footer>
